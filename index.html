@@ -1793,7 +1793,7 @@
           </div>
           <div class="bento-card kpi-card gold">
             <div>
-              <div class="kpi-num" data-count="8">0+</div>
+              <div class="kpi-num" data-count="10">0+</div>
               <div class="kpi-label">Certifications</div>
             </div>
             <div class="kpi-icon" aria-hidden="true">
@@ -2607,6 +2607,8 @@
               <span class="cert-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>View</span>
             </div>
             <div class="cert-title">Freelance Track</div>
+            <div class="cert-issuer">Nile University &amp; Banque Misr Foundation</div>
+            <div class="cert-date">Issued Dec 2026</div>
           </div>
 
           <div class="cert-card reveal">
@@ -2615,6 +2617,8 @@
               <span class="cert-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>View</span>
             </div>
             <div class="cert-title">Business Development &amp; Sales</div>
+            <div class="cert-issuer">Nile University &amp; Banque Misr Foundation</div>
+            <div class="cert-date">Issued Sep 2026</div>
           </div>
         </div>
       </div>
@@ -3617,6 +3621,217 @@
         });
       }
       set('en');
+    })();
+  </script>
+
+  <!-- Added animations -->
+  <style>
+    .mini-spark span { transform-origin: bottom; animation: barGrow .7s var(--ease) both, barWave 2.8s ease-in-out infinite; }
+    .mini-spark span:nth-child(1) { animation-delay: .1s, 1.4s; }
+    .mini-spark span:nth-child(2) { animation-delay: .2s, 1.55s; }
+    .mini-spark span:nth-child(3) { animation-delay: .3s, 1.7s; }
+    .mini-spark span:nth-child(4) { animation-delay: .4s, 1.85s; }
+    .mini-spark span:nth-child(5) { animation-delay: .5s, 2s; }
+    .mini-spark span:nth-child(6) { animation-delay: .6s, 2.15s; }
+    .mini-spark span:nth-child(7) { animation-delay: .7s, 2.3s; }
+    @keyframes barGrow { from { transform: scaleY(0); } }
+    @keyframes barWave { 50% { transform: scaleY(.65); } }
+
+    .hero-glow-a { animation: glowDrift 14s ease-in-out infinite alternate; }
+    .hero-glow-b { animation: glowDrift 18s ease-in-out infinite alternate-reverse; }
+    @keyframes glowDrift { to { translate: 50px 35px; scale: 1.15; } }
+
+    .spot-host { position: relative; }
+    .spot {
+      position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+      opacity: 0; transition: opacity .3s ease;
+      background: radial-gradient(260px circle at var(--x, 50%) var(--y, 50%), var(--teal-soft), transparent 70%);
+    }
+    .spot-host:hover > .spot { opacity: 1; }
+  </style>
+  <script>
+    (function () {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+      /* Soft light that follows the cursor on cards */
+      if (window.matchMedia('(hover: hover)').matches) {
+        document.querySelectorAll('.bento-card, .skill-card, .service-card').forEach(function (card) {
+          if (getComputedStyle(card).position === 'static') card.classList.add('spot-host');
+          else card.classList.add('spot-host-positioned');
+          var spot = document.createElement('span');
+          spot.className = 'spot';
+          spot.setAttribute('aria-hidden', 'true');
+          card.appendChild(spot);
+          card.addEventListener('pointermove', function (e) {
+            var r = card.getBoundingClientRect();
+            spot.style.setProperty('--x', (e.clientX - r.left) + 'px');
+            spot.style.setProperty('--y', (e.clientY - r.top) + 'px');
+          });
+          card.addEventListener('pointerenter', function () { spot.style.opacity = 1; });
+          card.addEventListener('pointerleave', function () { spot.style.opacity = ''; });
+        });
+      }
+
+      /* Skill and service cards appear one after another */
+      if (!('IntersectionObserver' in window)) return;
+      var io = new IntersectionObserver(function (entries) {
+        entries.filter(function (e) { return e.isIntersecting; }).forEach(function (e, i) {
+          var el = e.target;
+          el.style.transitionDelay = (i * 110) + 'ms';
+          setTimeout(function () { el.style.transitionDelay = ''; }, 1500);
+          io.unobserve(el);
+        });
+      }, { threshold: 0.12 });
+      document.querySelectorAll('.skill-card.reveal, .service-card.reveal').forEach(function (el) { io.observe(el); });
+    })();
+  </script>
+
+  <!-- Page-wide animations -->
+  <style>
+    @media (prefers-reduced-motion: no-preference) {
+      .btn, .icon-btn, .tag, .pillar-tag, .filter-btn, .gallery-chip, .social-tile { transition: translate .2s ease, scale .2s ease, background-color .2s ease, border-color .2s ease, color .2s ease, box-shadow .25s ease; }
+      .btn:hover, .icon-btn:hover, .tag:hover, .pillar-tag:hover, .filter-btn:hover, .social-tile:hover { translate: 0 -3px; }
+      .btn:active, .icon-btn:active, .filter-btn:active { scale: .95; }
+      .project-media img, .cert-img-wrap img { transition: scale .5s ease; }
+      .project-card:hover .project-media img, .cert-card:hover .cert-img-wrap img { scale: 1.06; }
+      .skill-icon, .service-icon, .usp-icon, .profile-icon, .kpi-icon, .project-icon { transition: translate .25s ease; }
+      :is(.skill-card, .service-card, .usp-card, .profile-card, .kpi-card, .project-card):hover :is(.skill-icon, .service-icon, .usp-icon, .profile-icon, .kpi-icon, .project-icon) { translate: 0 -5px; }
+    }
+  </style>
+  <script>
+    (function () {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      if (!Element.prototype.animate || !('IntersectionObserver' in window)) return;
+
+      function play(el, delay, x, y) {
+        el.animate(
+          [{ opacity: 0, translate: x + 'px ' + y + 'px' }, { opacity: 1, translate: '0 0' }],
+          { duration: 650, delay: delay, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'backwards' });
+      }
+
+      /* Hero: starts when the loading screen goes away */
+      var started = false;
+      function hero() {
+        if (started) return;
+        started = true;
+        document.querySelectorAll('#home .hero-intro > * > *, #home .bento-card:not(.hero-intro)')
+          .forEach(function (el, i) { play(el, i * 90, 0, 28); });
+      }
+      var pre = document.getElementById('preloader');
+      if (!pre || pre.classList.contains('hidden')) hero();
+      else {
+        new MutationObserver(function () { if (pre.classList.contains('hidden')) hero(); })
+          .observe(pre, { attributes: true, attributeFilter: ['class'] });
+        setTimeout(hero, 4000);
+      }
+
+      /* Everything else: animates as it scrolls into view */
+      var rtl = document.documentElement;
+      var io = new IntersectionObserver(function (entries) {
+        entries.filter(function (e) { return e.isIntersecting; }).forEach(function (e, i) {
+          var el = e.target;
+          var side = el.matches('.tl-item, .section-title') ? (rtl.dir === 'rtl' ? 40 : -40) : 0;
+          play(el, Math.min(i * 80, 640), side, side ? 0 : 28);
+          io.unobserve(el);
+        });
+      }, { threshold: 0.1 });
+      document.querySelectorAll(
+        '.section-title, .section-lead, .about-bio-card > *, .profile-card, .usp-card, .edu-card > *, ' +
+        '.tag, .extra-card, .service-footer, .tl-item, .project-card, .cert-card, .social-tile, .gh-stat, ' +
+        '.filter-btn, footer > *'
+      ).forEach(function (el) { io.observe(el); });
+    })();
+  </script>
+
+  <!-- Bold effects -->
+  <style>
+    #home { position: relative; }
+    #home > .container { position: relative; z-index: 1; }
+    #netCanvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+    @media (prefers-reduced-motion: no-preference) {
+      .hero-name .accent {
+        background: linear-gradient(90deg, var(--gold), var(--teal), var(--gold)) 0 0 / 200% 100%;
+        -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+        animation: shimmer 4s linear infinite;
+      }
+      @keyframes shimmer { to { background-position: 200% 0; } }
+      #home .btn-primary { animation: btnPulse 2.4s ease-out infinite; }
+      #home .btn-primary:hover { animation: none; }
+      @keyframes btnPulse { 0% { box-shadow: 0 0 0 0 var(--gold-line); } 70%, 100% { box-shadow: 0 0 0 14px transparent; } }
+      .section-title::after {
+        content: ''; display: block; height: 3px; width: 0; margin-top: 8px; border-radius: 3px;
+        background: linear-gradient(90deg, var(--teal), var(--gold)); transition: width 1s var(--ease) .3s;
+      }
+      .reveal.visible .section-title::after { width: 90px; }
+    }
+  </style>
+  <script>
+    (function () {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+      /* 3D tilt on project and certificate cards */
+      if (window.matchMedia('(hover: hover)').matches) {
+        document.querySelectorAll('.project-card, .cert-card').forEach(function (c) {
+          c.addEventListener('pointermove', function (e) {
+            c.style.transition = 'transform .1s linear';
+            var r = c.getBoundingClientRect();
+            var x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+            c.style.transform = 'perspective(800px) rotateX(' + (-y * 8) + 'deg) rotateY(' + (x * 8) + 'deg) translateY(-6px)';
+          });
+          c.addEventListener('pointerleave', function () { c.style.transform = ''; c.style.transition = ''; });
+        });
+      }
+
+      /* Moving data-point network behind the hero */
+      var home = document.getElementById('home');
+      if (!home || !('IntersectionObserver' in window)) return;
+      var cv = document.createElement('canvas');
+      cv.id = 'netCanvas';
+      cv.setAttribute('aria-hidden', 'true');
+      home.insertBefore(cv, home.firstChild);
+      var ctx = cv.getContext('2d'), w, h, pts = [], frame = 0, mouse = { x: -999, y: -999 };
+      function size() {
+        var dpr = Math.min(window.devicePixelRatio || 1, 2);
+        w = home.clientWidth; h = home.clientHeight;
+        cv.width = w * dpr; cv.height = h * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        pts = [];
+        var n = w < 700 ? 25 : Math.min(70, Math.floor(w / 20));
+        for (var i = 0; i < n; i++) pts.push({ x: Math.random() * w, y: Math.random() * h, vx: Math.random() - 0.5, vy: Math.random() - 0.5 });
+      }
+      function line(a, b, max) {
+        var d = Math.hypot(a.x - b.x, a.y - b.y);
+        if (d > max) return;
+        ctx.globalAlpha = (1 - d / max) * 0.45;
+        ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+      }
+      function draw() {
+        ctx.clearRect(0, 0, w, h);
+        ctx.fillStyle = ctx.strokeStyle = getComputedStyle(document.documentElement).getPropertyValue('--teal').trim();
+        pts.forEach(function (p, i) {
+          p.x += p.vx; p.y += p.vy;
+          if (p.x < 0 || p.x > w) p.vx *= -1;
+          if (p.y < 0 || p.y > h) p.vy *= -1;
+          ctx.globalAlpha = 0.7;
+          ctx.beginPath(); ctx.arc(p.x, p.y, 2, 0, 6.283); ctx.fill();
+          for (var j = i + 1; j < pts.length; j++) line(p, pts[j], 120);
+          line(p, mouse, 180);
+        });
+        frame = requestAnimationFrame(draw);
+      }
+      home.addEventListener('pointermove', function (e) {
+        var r = cv.getBoundingClientRect();
+        mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top;
+      });
+      home.addEventListener('pointerleave', function () { mouse.x = mouse.y = -999; });
+      size();
+      if ('ResizeObserver' in window) new ResizeObserver(function () {
+        if (home.clientWidth !== w || home.clientHeight !== h) size();
+      }).observe(home);
+      new IntersectionObserver(function (e) {
+        cancelAnimationFrame(frame);
+        if (e[0].isIntersecting) draw();
+      }).observe(home);
     })();
   </script>
 </body>
