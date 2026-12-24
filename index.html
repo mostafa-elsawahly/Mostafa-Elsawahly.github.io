@@ -788,6 +788,12 @@ section:nth-of-type(even){background:var(--bg2)}
 .tl-card{border-inline-start:3px solid var(--primary)}
 @media(max-width:899px){.bento .orbit-stat{flex-direction:column;gap:.2rem;text-align:center}}
 </style>
+<style>.bento .hero-hire{max-width:none;grid-template-columns:repeat(4,minmax(0,1fr))}.bento .hero-hire .hire-label{text-align:center}@media(max-width:699px){.bento .hero-hire{grid-template-columns:repeat(2,minmax(0,1fr))}}</style>
+<style id="fix-stats-hire">
+.bento>.t-hire{grid-column:1/-1;max-width:none;width:100%;margin:0;grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:899px){.bento>.t-hire{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.bento>.t-hire{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
   <a href="#home" class="skip-link">Skip to main content</a>
@@ -1497,7 +1503,7 @@ section:nth-of-type(even){background:var(--bg2)}
       document.querySelectorAll('[data-count]').forEach(function(el){el.textContent='0'})
     }
     /* Trigger counters when orbit stats visible, reset when scrolled away */
-    var statsEl=document.querySelector('.orbit-stats');
+    var statsEl=document.querySelector('.orbit-stat');
     if(statsEl&&'IntersectionObserver' in window){
       var co=new IntersectionObserver(function(entries){entries.forEach(function(e){
         if(e.isIntersecting){animateCounters()}else{resetCounters()}
