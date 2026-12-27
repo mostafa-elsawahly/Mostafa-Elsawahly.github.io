@@ -1564,13 +1564,26 @@
     .deck-modal-frame { position: relative; width: 100%; aspect-ratio: 16 / 9; max-height: 82vh; background: #000; border-radius: 14px; overflow: hidden; }
     .deck-modal-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 
-    #cvDialog {
+    #workDialog, #cvDialog {
       width: min(920px, 94vw); height: 90vh; margin: auto; padding: 0;
       border: 1px solid var(--border-strong); border-radius: var(--radius-lg);
       background: var(--surface); color: var(--fg); box-shadow: var(--shadow-lg);
     }
-    #cvDialog[open] { display: flex; flex-direction: column; }
-    #cvDialog::backdrop { background: rgba(5, 7, 12, 0.78); backdrop-filter: blur(6px); }
+    #workDialog[open], #cvDialog[open] { display: flex; flex-direction: column; }
+    #workDialog::backdrop, #cvDialog::backdrop { background: rgba(5, 7, 12, 0.78); backdrop-filter: blur(6px); }
+    #workBody canvas, #cvPages canvas, .pdf-box canvas { cursor: zoom-in; }
+    .frame-wrap { position: relative; flex: 1 0 100%; max-width: 640px; }
+    .frame-wrap iframe { display: block; width: 100%; }
+    .frame-wrap button { position: absolute; inset: 0; width: 100%; background: transparent; border: 0; cursor: zoom-in; }
+    #workBody img { display: block; width: calc(100% - 32px); margin: 16px auto; cursor: zoom-in; }
+    .work-preview { flex: 1 0 100%; min-width: 0; display: flex; gap: 10px; overflow-x: auto; padding-bottom: 6px; }
+    .work-preview img { flex-shrink: 0; height: 150px; width: auto; border-radius: 8px; cursor: pointer; border: 1px solid var(--border-strong); }
+    .work-preview iframe, .work-preview .pdf-box { flex: 1 0 100%; max-width: 640px; aspect-ratio: 16 / 10; border: 0; border-radius: 8px; background: #fff; }
+    .work-preview .pdf-box { overflow: auto; }
+    .work-preview canvas { display: block; width: 100%; }
+    #workBody { flex: 1 1 0; min-height: 0; overflow: auto; overscroll-behavior: contain; }
+    #workBody iframe { display: block; width: 100%; height: 100%; border: 0; background: #fff; }
+    #workBody canvas { display: block; width: calc(100% - 32px); margin: 16px auto; }
     .cv-bar {
       display: flex; justify-content: space-between; align-items: center; gap: 10px;
       padding: 12px 16px; border-bottom: 1px solid var(--border); background: var(--surface-2);
@@ -2097,8 +2110,8 @@
                 </ul>
                 <details class="work-box">
                   <summary><span>View the work</span></summary>
-                  <div class="work-row"><strong>Freelance Track</strong><div><button type="button" class="work-btn" data-cert="8"><span>Certificate</span></button><a class="work-btn" href="https://iecc.nu.edu.eg/guru/certificate-validation/138D5D66D-132E106DF-126F45A81" target="_blank" rel="noopener noreferrer"><span>Verify certificate</span></a></div></div>
-                  <div class="work-row"><strong>Business Development &amp; Sales</strong><div><button type="button" class="work-btn" data-cert="9"><span>Certificate</span></button><a class="work-btn" href="https://iecc.nu.edu.eg/guru/certificate-validation/1333C9588-132E10487-126F45A81/" target="_blank" rel="noopener noreferrer"><span>Verify certificate</span></a></div></div>
+                  <div class="work-row"><strong>Freelance Track</strong><div><button type="button" class="work-btn" data-cert="8"><span>Certificate</span></button><button type="button" class="work-btn" data-view="pic/project%20pic/Nile%20Project/freelance_launch_kit_design.html"><span>Freelance Launch Kit</span></button><a class="work-btn" href="https://iecc.nu.edu.eg/guru/certificate-validation/138D5D66D-132E106DF-126F45A81" target="_blank" rel="noopener noreferrer"><span>Verify certificate</span></a></div></div>
+                  <div class="work-row"><strong>Business Development &amp; Sales</strong><div><button type="button" class="work-btn" data-cert="9"><span>Certificate</span></button><button type="button" class="work-btn" data-view="pic/project%20pic/Nile%20Project/sales-graduation-project.pdf"><span>Sales Graduation Project</span></button><a class="work-btn" href="https://iecc.nu.edu.eg/guru/certificate-validation/1333C9588-132E10487-126F45A81/" target="_blank" rel="noopener noreferrer"><span>Verify certificate</span></a></div></div>
                 </details>
               </div>
             </div>
@@ -2877,7 +2890,7 @@
   <!-- CV MODAL VIEWER -->
   <dialog id="cvDialog" aria-label="Curriculum vitae">
     <div class="cv-bar">
-      <span class="cv-title">Mostafa_Elsawahly_CV.pdf</span>
+      <span class="cv-title">MOSTAFA CV</span>
       <div class="cv-bar-actions">
         <a class="btn btn-primary" href="Mostafa_Elsawahly_CV.pdf" download><span>Download CV</span></a>
         <button type="button" class="btn btn-secondary" id="cvClose" aria-label="Close">✕</button>
@@ -2885,6 +2898,236 @@
     </div>
     <div id="cvPages"></div>
   </dialog>
+
+  <!-- PROJECT VIEWER -->
+  <dialog id="workDialog" aria-labelledby="workTitle">
+    <div class="cv-bar">
+      <span class="cv-title" id="workTitle"></span>
+      <div class="cv-bar-actions">
+        <button type="button" class="btn btn-secondary" data-zoom="-1" aria-label="Zoom out">−</button>
+        <button type="button" class="btn btn-secondary" data-zoom="1" aria-label="Zoom in">+</button>
+        <button type="button" class="btn btn-secondary" id="workClose" aria-label="Close">✕</button>
+      </div>
+    </div>
+    <div id="workBody"></div>
+  </dialog>
+  <script>
+    (function () {
+      var dlg = document.getElementById('workDialog'), body = document.getElementById('workBody'), title = document.getElementById('workTitle');
+      var base = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
+      var job = 0;
+      function fail(file) {
+        body.innerHTML = '<p style="padding:2rem"><a class="project-link" target="_blank" rel="noopener" href="' + file + '">Open file</a></p>';
+      }
+      function pdfView(file, id) {
+        pdfjsLib.GlobalWorkerOptions.workerSrc = base + 'pdf.worker.min.js';
+        pdfjsLib.getDocument({ url: file, isEvalSupported: false }).promise.then(function (pdf) {
+          if (id !== job) return;
+          body.textContent = '';
+          var chain = Promise.resolve();
+          for (var n = 1; n <= pdf.numPages; n++) (function (n) {
+            chain = chain.then(function () {
+              return pdf.getPage(n).then(function (page) {
+                if (id !== job) return;
+                var vp = page.getViewport({ scale: 2 }), c = document.createElement('canvas');
+                c.width = vp.width; c.height = vp.height;
+                body.appendChild(c);
+                return page.render({ canvasContext: c.getContext('2d'), viewport: vp }).promise;
+              });
+            });
+          })(n);
+          return chain;
+        }).catch(function () { if (id === job) fail(file); });
+      }
+      // files: one path, or a list of image paths
+      function openWork(file, name, kind, start) {
+        var id = ++job;
+        title.textContent = name;
+        body.textContent = '';
+        dlg.showModal();
+        document.body.style.overflow = 'hidden';
+        if (kind === 'img') {
+          file.forEach(function (src, k) {
+            var im = document.createElement('img');
+            im.src = src; im.alt = name + ' ' + (k + 1);
+            body.appendChild(im);
+            if (k === start) im.onload = function () { im.scrollIntoView({ block: 'start' }); };
+          });
+          return;
+        }
+        if (!/\.pdf$/i.test(file)) {
+          var f = document.createElement('iframe');
+          f.src = file; f.title = title.textContent;
+          body.appendChild(f);
+          return;
+        }
+        body.textContent = '…';
+        if (window.pdfjsLib) return pdfView(file, id);
+        var sc = document.createElement('script');
+        sc.src = base + 'pdf.min.js';
+        sc.onload = function () { if (id === job) pdfView(file, id); };
+        sc.onerror = function () { fail(file); };
+        document.head.appendChild(sc);
+      }
+      window.openWork = openWork;
+      document.addEventListener('click', function (e) {
+        var b = e.target.closest('[data-view]');
+        if (b) openWork(b.getAttribute('data-view'), b.textContent.trim());
+      });
+      document.getElementById('workClose').addEventListener('click', function () { dlg.close(); });
+      dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+      dlg.addEventListener('close', function () { job++; body.textContent = ''; document.body.style.overflow = ''; });
+    })();
+  </script>
+
+  <!-- INLINE PREVIEWS -->
+  <script>
+    (function () {
+      var base = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
+      var lib;
+      function pdfInto(file, box) {
+        lib = lib || new Promise(function (ok, no) {
+          if (window.pdfjsLib) return ok();
+          var sc = document.createElement('script');
+          sc.src = base + 'pdf.min.js'; sc.onload = ok; sc.onerror = no;
+          document.head.appendChild(sc);
+        });
+        lib.then(function () {
+          pdfjsLib.GlobalWorkerOptions.workerSrc = base + 'pdf.worker.min.js';
+          return pdfjsLib.getDocument({ url: file, isEvalSupported: false }).promise;
+        }).then(function (pdf) {
+          var chain = Promise.resolve();
+          for (var n = 1; n <= pdf.numPages; n++) (function (n) {
+            chain = chain.then(function () { return pdf.getPage(n); }).then(function (page) {
+              var vp = page.getViewport({ scale: 1.5 }), c = document.createElement('canvas');
+              c.width = vp.width; c.height = vp.height; box.appendChild(c);
+              return page.render({ canvasContext: c.getContext('2d'), viewport: vp }).promise;
+            });
+          })(n);
+          return chain;
+        }).catch(function () {
+          box.innerHTML = '<a class="project-link" target="_blank" rel="noopener" href="' + file + '">Open file</a>';
+        });
+      }
+      function el(tag, src, label) {
+        var e = document.createElement(tag);
+        e.loading = 'lazy'; e.src = src;
+        if (tag === 'img') e.alt = label; else { e.title = label; e.allowFullscreen = true; }
+        return e;
+      }
+      // a transparent button over an iframe, so a click opens the large viewer
+      function clickable(frame, src, label) {
+        var w = document.createElement('div'), hit = document.createElement('button');
+        w.className = 'frame-wrap';
+        hit.type = 'button'; hit.setAttribute('aria-label', 'Open ' + label);
+        hit.onclick = function () { openWork(src, label); };
+        w.appendChild(frame);
+        if (/^https?:/.test(src)) w.appendChild(hit);
+        else frame.addEventListener('load', function () {
+          try {
+            frame.contentDocument.addEventListener('click', function (e) {
+              if (!e.target.closest('a, button, input, select, textarea')) openWork(src, label);
+            });
+          } catch (e) {}
+        });
+        return w;
+      }
+      function build(row) {
+        var label = row.querySelector('strong').textContent;
+        row.querySelectorAll('button.work-btn').forEach(function (b) {
+          var d = b.dataset, strip = document.createElement('div');
+          strip.className = 'work-preview';
+          if (d.cert) {
+            var wrap = document.querySelector('.cert-img-wrap[data-start="' + d.cert + '"]');
+            if (!wrap) return;
+            var img = el('img', wrap.querySelector('img').src, label);
+            img.onclick = function () { openWork([img.src], label, 'img', 0); };
+            strip.appendChild(img);
+          } else if (d.photos && window.__gallery && __gallery[d.photos]) {
+            __gallery[d.photos].imgs.forEach(function (p, k) {
+              var shot = el('img', __galleryUrl(p), label + ' ' + (k + 1));
+              shot.onclick = function () { openWork(__gallery[d.photos].imgs.map(__galleryUrl), label, 'img', k); };
+              strip.appendChild(shot);
+            });
+          } else if (d.slides && window.__decks) {
+            strip.appendChild(clickable(el('iframe', __decks[d.slides].embed, label), __decks[d.slides].embed, label));
+          } else if (d.view && /\.pdf$/i.test(d.view)) {
+            var box = document.createElement('div');
+            box.className = 'pdf-box'; strip.appendChild(box); pdfInto(d.view, box);
+          } else if (d.view) {
+            var frame = el('iframe', d.view, label), level = 1;
+            var zoomFrame = function () {
+              try { frame.contentDocument.documentElement.style.zoom = level; } catch (e) {}
+            };
+            frame.onload = zoomFrame;
+            [['−', -0.25, 'Zoom out'], ['+', 0.25, 'Zoom in']].forEach(function (c) {
+              var z = document.createElement('button');
+              z.type = 'button'; z.className = 'work-btn'; z.textContent = c[0]; z.setAttribute('aria-label', c[2]);
+              z.onclick = function () { level = Math.min(3, Math.max(0.5, level + c[1])); zoomFrame(); };
+              b.parentElement.appendChild(z);
+            });
+            strip.appendChild(clickable(frame, d.view, label));
+          } else return;
+          b.parentElement.appendChild(strip);
+          if (!d.view) b.hidden = true;
+        });
+      }
+      document.addEventListener('toggle', function (e) {
+        var box = e.target;
+        if (!box.classList || !box.classList.contains('work-box') || !box.open || box.dataset.built) return;
+        box.dataset.built = '1';
+        box.querySelectorAll('.work-row').forEach(build);
+      }, true);
+    })();
+  </script>
+
+  <!-- ZOOM -->
+  <script>
+    (function () {
+      var dlg = document.getElementById('workDialog'), body = document.getElementById('workBody');
+      var z = 1;
+      function zoomFrame(f, v) {
+        try { f.contentDocument.documentElement.style.zoom = v; } catch (e) {}
+      }
+      function apply(el) {
+        if (el.tagName === 'CANVAS' || el.tagName === 'IMG') {
+          el.style.width = z === 1 ? '' : (z * 100) + '%';
+          el.style.maxWidth = z === 1 ? '' : 'none';
+        } else if (el.tagName === 'IFRAME') {
+          if (/^https?:/.test(el.getAttribute('src'))) { // Canva: resize the frame itself
+            el.style.width = (z * 100) + '%';
+            el.style.height = (z * 100) + '%';
+          } else {
+            zoomFrame(el, z);
+            el.onload = function () { zoomFrame(el, z); };
+          }
+        }
+      }
+      function set(v) {
+        z = Math.min(3, Math.max(body.querySelector('iframe') ? 0.5 : 1, v));
+        Array.prototype.forEach.call(body.children, apply);
+      }
+      new MutationObserver(function () { Array.prototype.forEach.call(body.children, apply); }).observe(body, { childList: true });
+      dlg.addEventListener('close', function () { z = 1; });
+      document.addEventListener('click', function (e) {
+        var b = e.target.closest('[data-zoom]');
+        if (b) return set(z + 0.5 * b.dataset.zoom);
+        var c = e.target.closest('canvas, #workBody img');
+        if (!c) return;
+        if (c.parentElement === body) return set(z > 1 ? 1 : 2);
+        if (c.parentElement.id === 'cvPages') {
+          var big = c.style.width === '200%';
+          c.style.width = big ? '' : '200%';
+          c.style.maxWidth = big ? '' : 'none';
+          c.style.cursor = big ? '' : 'zoom-out';
+          return;
+        }
+        var row = c.closest('.work-row');
+        var open = row && row.querySelector('[data-view]');
+        if (open) open.click(); // inline preview: open the large viewer
+      });
+    })();
+  </script>
 
   <!-- BACKGROUND AUDIO -->
   <audio id="bgMusic" src="audio/background.mp3" loop autoplay preload="auto" playsinline></audio>
@@ -3410,6 +3653,7 @@
         { title: 'Presentation 5', embed: 'https://www.canva.com/design/DAHYpdUqrOU/TA2mXMzt9pOQOnyFgWg23A/view?embed', view: 'https://www.canva.com/design/DAHYpdUqrOU/TA2mXMzt9pOQOnyFgWg23A/view' },
         { title: 'Presentation 6', embed: 'https://www.canva.com/design/DAHcTBgboR4/8cooQvMK1FU3v0_v8_eOJg/view?embed', view: 'https://www.canva.com/design/DAHcTBgboR4/8cooQvMK1FU3v0_v8_eOJg/view' }
       ];
+      window.__decks = DECKS;
       var frame = document.getElementById('deckActiveFrame');
       var cap = document.getElementById('deckActiveCap');
       var link = document.getElementById('deckActiveLink');
@@ -3561,6 +3805,7 @@
         }
       };
       function url(p) { return p.split('/').map(encodeURIComponent).join('/'); }
+      window.__gallery = G; window.__galleryUrl = url;
       var lb = document.getElementById('lightbox'),
           img = document.getElementById('lbImg'),
           cap = document.getElementById('lbCap'),
@@ -4105,6 +4350,8 @@
         "Data Fundamentals": ["أساسيات البيانات", "Fondamentaux des données"],
         "Power BI Dashboard (Beginner Level)": ["لوحات Power BI (مستوى مبتدئ)", "Tableaux de bord Power BI (niveau débutant)"],
         "Artificial Intelligence Fundamentals": ["أساسيات الذكاء الاصطناعي", "Fondamentaux de l'intelligence artificielle"],
+        "Freelance Launch Kit": ["حقيبة إطلاق العمل الحر", "Kit de lancement freelance"],
+        "Sales Graduation Project": ["مشروع تخرج المبيعات", "Projet de fin de formation en vente"],
         "Freelance Track": ["مسار العمل الحر", "Parcours freelance"],
         "Business Development & Sales": ["تطوير الأعمال والمبيعات", "Développement commercial et ventes"],
         "Data Analyst L1": ["محلل بيانات المستوى 1", "Analyste de données niveau 1"],

@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Freelance Launch Kit - Mostafa Elsawahly (DA-OPEN)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: #0f172a;
+        }
+        @media print {
+            body {
+                background-color: white;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .page-break {
+                page-break-before: always;
+            }
+            .shadow-lg, .shadow-md, .shadow-sm {
+                box-shadow: none !important;
+            }
+            .border {
+                border-color: #e2e8f0 !important;
+            }
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Floating Action Bar (No Print) -->
+    <div class="no-print fixed bottom-6 right-6 z-50 flex gap-3">
+        <button onclick="window.print()" class="flex items-center gap-2 bg-slate-900 hover:bg-slate-800 text-white font-semibold py-3 px-5 rounded-full shadow-lg transition transform hover:-translate-y-0.5">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+            </svg>
+            Save as PDF / Print
+        </button>
+    </div>
+
+    <!-- Main Container -->
+    <div class="max-w-5xl mx-auto my-8 bg-white shadow-xl rounded-2xl overflow-hidden border border-slate-200">
+
+        <!-- Hero / Cover Banner -->
+        <header class="bg-slate-900 text-white p-10 md:p-14 relative overflow-hidden">
+            <div class="absolute top-0 right-0 w-72 h-72 bg-red-600 rounded-full mix-blend-multiply filter blur-3xl opacity-20 -mr-20 -mt-20"></div>
+            <div class="absolute bottom-0 left-0 w-72 h-72 bg-blue-600 rounded-full mix-blend-multiply filter blur-3xl opacity-20 -ml-20 -mb-20"></div>
+            
+            <div class="relative z-10">
+                <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+                    <span class="inline-flex items-center gap-2 bg-red-600/20 border border-red-500/40 text-red-300 text-xs font-bold uppercase tracking-wider px-3 py-1.5 rounded-full">
+                        Nile University · Freelance Gig Program
+                    </span>
+                    <span class="text-slate-400 text-sm font-medium">Graduation Project · 2026</span>
+                </div>
+
+                <h1 class="text-3xl md:text-5xl font-extrabold tracking-tight mb-4">
+                    My Freelance <span class="text-red-500">Launch Kit</span>
+                </h1>
+                <p class="text-slate-300 text-lg max-w-2xl mb-8">
+                    From Skills to Services. From Services to Freelance Opportunities. A complete commercial blueprint for the <strong class="text-white">Data Analysis Track (DA-OPEN)</strong>.
+                </p>
+
+                <!-- Student Metadata Grid -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 pt-6 border-t border-slate-800">
+                    <div>
+                        <p class="text-xs text-slate-400 uppercase tracking-wider">Student Name</p>
+                        <p class="font-semibold text-white mt-1">Mostafa Elsawahly</p>
+                    </div>
+                    <div>
+                        <p class="text-xs text-slate-400 uppercase tracking-wider">Student Code</p>
+                        <p class="font-semibold text-white mt-1">LR-2135-GIG-C2</p>
+                    </div>
+                    <div>
+                        <p class="text-xs text-slate-400 uppercase tracking-wider">Case ID & Track</p>
+                        <p class="font-semibold text-red-400 mt-1">DA-OPEN · Data Analysis</p>
+                    </div>
+                    <div>
+                        <p class="text-xs text-slate-400 uppercase tracking-wider">Submission Date</p>
+                        <p class="font-semibold text-white mt-1">October 22, 2026</p>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Navigation Anchor Bar (No Print) -->
+        <nav class="no-print bg-slate-50 border-b border-slate-200 px-6 py-3 flex gap-4 overflow-x-auto text-xs font-semibold text-slate-600 sticky top-0 z-40">
+            <a href="#s1" class="hover:text-red-600 whitespace-nowrap">§1 Selection</a>
+            <a href="#s2" class="hover:text-red-600 whitespace-nowrap">§2 Research</a>
+            <a href="#s3" class="hover:text-red-600 whitespace-nowrap">§3 Branding</a>
+            <a href="#s4" class="hover:text-red-600 whitespace-nowrap">§4 Offer & Portfolio</a>
+            <a href="#s5" class="hover:text-red-600 whitespace-nowrap">§5 Pricing</a>
+            <a href="#s6" class="hover:text-red-600 whitespace-nowrap">§6 Proposal</a>
+            <a href="#s7" class="hover:text-red-600 whitespace-nowrap">§7 Client Twist</a>
+            <a href="#s8" class="hover:text-red-600 whitespace-nowrap">§8 30-Day Plan</a>
+            <a href="#s9" class="hover:text-red-600 whitespace-nowrap">§9 Declaration</a>
+        </nav>
+
+        <!-- Content Body -->
+        <main class="p-8 md:p-12 space-y-14">
+
+            <!-- SECTION 1 -->
+            <section id="s1" class="scroll-mt-16">
+                <div class="flex items-center gap-3 mb-6">
+                    <span class="bg-slate-900 text-white text-xs font-bold px-2.5 py-1 rounded">SECTION 1</span>
+                    <h2 class="text-2xl font-bold text-slate-900">Project Selection</h2>
+                </div>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-6">
+                        <h3 class="text-sm font-bold text-slate-500 uppercase tracking-wider mb-3">Selected Project Overview</h3>
+                        <ul class="space-y-3 text-sm text-slate-700">
+                            <li><strong class="text-slate-900">Project Title:</strong> End-to-End Sales & Revenue Intelligence Dashboard & Automated Analytics Pipeline</li>
+                            <li><strong class="text-slate-900">Client Scenario:</strong> Omnia Retail Group (Multi-channel E-Commerce Retailer)</li>
+                            <li><strong class="text-slate-900">Core Scope:</strong> Python/SQL ETL pipeline, Star Schema data model, interactive Power BI dashboard (RFM, cohorts, forecasting), and handoff docs.</li>
+                        </ul>
+                    </div>
+                    <div class="bg-red-50 border border-red-200 rounded-xl p-6">
+                        <h3 class="text-sm font-bold text-red-700 uppercase tracking-wider mb-3">Mandatory Freelance Challenge</h3>
+                        <p class="text-sm text-red-900 leading-relaxed">
+                            The client suffers from inconsistent data formats across Shopify, Stripe, and Google Sheets, manual weekly reporting taking <strong>12+ hours</strong>, and inaccurate multi-currency revenue attribution. The pipeline must be automated and executive-ready before an upcoming quarterly board meeting.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 2 -->
+            <section id="s2" class="scroll-mt-16 page-break">
+                <div class="flex items-center gap-3 mb-6">
+                    <span class="bg-slate-900 text-white text-xs font-bold px-2.5 py-1 rounded">SECTION 2</span>
+                    <h2 class="text-2xl font-bold text-slate-900">Market Research & Service Positioning</h2>
+                </div>
+
+                <!-- Competitor Cards -->
+                <h3 class="text-base font-bold text-slate-800 mb-3">2.1 Competitor & Market Analysis</h3>
+                <div class="grid md:grid-cols-3 gap-4 mb-8">
+                    <div class="border border-slate-200 rounded-xl p-5 bg-white">
+                        <div class="text-xs font-bold text-blue-600 mb-1">Upwork Top Rated (US)</div>
+                        <div class="font-bold text-slate-900 mb-2">Power BI & Tableau Dashboards</div>
+                        <p class="text-lg font-extrabold text-slate-900 mb-2">$65/hr <span class="text-xs font-normal text-slate-500">(~$2,600)</span></p>
+                        <p class="text-xs text-slate-600"><strong class="text-emerald-600">+</strong> Polished visuals & DAX.</p>
+                        <p class="text-xs text-slate-600 mt-1"><strong class="text-red-600">-</strong> No automated ETL or raw data cleaning.</p>
+                    </div>
+                    <div class="border border-slate-200 rounded-xl p-5 bg-white">
+                        <div class="text-xs font-bold text-emerald-600 mb-1">Fiverr Pro (BI Specialist)</div>
+                        <div class="font-bold text-slate-900 mb-2">End-to-End Pipeline & BI</div>
+                        <p class="text-lg font-extrabold text-slate-900 mb-2">$1,800 <span class="text-xs font-normal text-slate-500">fixed</span></p>
+                        <p class="text-xs text-slate-600"><strong class="text-emerald-600">+</strong> Includes DB integration.</p>
+                        <p class="text-xs text-slate-600 mt-1"><strong class="text-red-600">-</strong> Only 1 revision & no user training.</p>
+                    </div>
+                    <div class="border border-slate-200 rounded-xl p-5 bg-white">
+                        <div class="text-xs font-bold text-purple-600 mb-1">MENA Data Consultancy</div>
+                        <div class="font-bold text-slate-900 mb-2">Enterprise Warehouse & BI</div>
+                        <p class="text-lg font-extrabold text-slate-900 mb-2">$4,500+ <span class="text-xs font-normal text-slate-500">fixed</span></p>
+                        <p class="text-xs text-slate-600"><strong class="text-emerald-600">+</strong> Strong governance.</p>
+                        <p class="text-xs text-slate-600 mt-1"><strong class="text-red-600">-</strong> Too costly & slow (8–10 weeks).</p>
+                    </div>
+                </div>
+
+                <!-- Persona & Service Card -->
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-6">
+                        <h3 class="text-sm font-bold text-slate-500 uppercase tracking-wider mb-3">2.2 Customer Persona</h3>
+                        <p class="text-lg font-bold text-slate-900">Ahmed Al-Mansoori</p>
+                        <p class="text-xs text-slate-500 mb-4">VP of Operations & E-Commerce · Omnia Retail Group (Dubai, Age 39)</p>
+                        <div class="space-y-2 text-sm text-slate-700">
+                            <p><strong>Goals:</strong> Automate weekly sales reporting, clarify customer retention & LTV, optimize ad spend.</p>
+                            <p><strong>Pain Points:</strong> 12+ hrs/week lost on manual VLOOKUPs, conflicting Shopify vs. Stripe revenue, no churn visibility.</p>
+                        </div>
+                    </div>
+                    <div class="bg-slate-900 text-white rounded-xl p-6">
+                        <h3 class="text-xs font-bold text-red-400 uppercase tracking-wider mb-2">2.3 Freelance Service Card</h3>
+                        <p class="text-lg font-bold mb-3">Automated Sales Intelligence Pipelines & Executive Power BI Dashboards</p>
+                        <p class="text-sm text-slate-300 mb-3"><strong class="text-white">Problem Solved:</strong> Eliminates manual reporting overhead and data discrepancies via automated ETL pipelines.</p>
+                        <p class="text-sm text-slate-300"><strong class="text-red-400">USP:</strong> "Decision-Ready Data Architecture" — Robust Python/SQL pipelines feeding actionable RFM customer intelligence.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 3 -->
+            <section id="s3" class="scroll-mt-16">
+                <div class="flex items-center gap-3 mb-6">
+                    <span class="bg-slate-900 text-white text-xs font-bold px-2.5 py-1 rounded">SECTION 3</span>
+                    <h2 class="text-2xl font-bold text-slate-900">Personal Branding & Presence</h2>
+                </div>
+
+                <div class="bg-gradient-to-r from-slate-50 to-slate-100 border-l-4 border-red-600 p-6 rounded-r-xl mb-6">
+                    <p class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">Professional Headline</p>
+                    <p class="text-lg font-bold text-slate-900">Senior Data Analyst & BI Engineer | Power BI, SQL, Python, DAX | Automated ETL Pipelines & Customer Intelligence (RFM/LTV)</p>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="md:col-span-2 bg-white border border-slate-200 rounded-xl p-6">
+                        <h3 class="text-sm font-bold text-slate-500 uppercase tracking-wider mb-3">Client-Focused Bio</h3>
+                        <p class="text-sm text-slate-700 leading-relaxed mb-3">
+                            Are manual spreadsheet reconciliations and conflicting sales reports slowing down your business decisions?
+                        </p>
+                        <p class="text-sm text-slate-700 leading-relaxed mb-3">
+                            I am <strong>Mostafa Elsawahly</strong>, a Data Analyst and Business Intelligence Engineer specializing in turning fragmented data into clear, automated analytics systems. Over the past 4+ years, I have helped e-commerce brands, SaaS companies, and retail operators unify their sales, customer, and financial metrics into dynamic Power BI dashboards.
+                        </p>
+                        <p class="text-sm text-slate-700 leading-relaxed">
+                            My toolkit includes Python for extraction/cleaning, SQL for Star Schema modeling, and advanced Power BI/DAX for interactive reporting. Let's unlock the true potential of your business data.
+                        </p>
+                    </div>
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-6">
+                        <h3 class="text-sm font-bold text-slate-500 uppercase tracking-wider mb-3">Acquisition Channels</h3>
+                        <ul class="space-y-3 text-sm text-slate-700">
+                            <li class="flex gap-2">
+                                <span class="text-red-600 font-bold">1.</span>
+                                <span><strong>Upwork & LinkedIn:</strong> Optimized profiles showcasing real e-commerce BI case studies.</span>
+                            </li>
+                            <li class="flex gap-2">
+                                <span class="text-red-600 font-bold">2.</span>
+                                <span><strong>Cold Loom Audits:</strong> Personalized 3-min video audits sent to e-commerce founders highlighting quick data wins.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 4 -->
+            <section id="s4" class="scroll-mt-16 page-break">
+                <div class="flex items-center gap-3 mb-6">
+                    <span class="bg-slate-900 text-white text-xs font-bold px-2.5 py-1 rounded">SECTION 4</span>
+                    <h2 class="text-2xl font-bold text-slate-900">Service Packages & Portfolio</h2>
+                </div>
+
+                <!-- Packages Grid -->
+                <div class="grid md:grid-cols-3 gap-6 mb-8">
+                    <!-- Basic -->
+                    <div class="border border-slate-200 rounded-xl p-6 bg-white flex flex-col">
+                        <div class="text-xs font-bold text-slate-500 uppercase tracking-wider">Basic</div>
+                        <h3 class="text-lg font-bold text-slate-900 mt-1">Single Data Audit & Clean</h3>
+                        <div class="text-3xl font-extrabold text-slate-900 my-4">$400</div>
+                        <ul class="text-xs text-slate-600 space-y-2 mb-6 flex-grow">
+                            <li>✓ Cleaning & single CSV/Excel report</li>
+                            <li>✓ Static executive summary</li>
+                            <li>✓ 1 Revision Round</li>
+                            <li>✓ 4 Business Days delivery</li>
+                        </ul>
+                    </div>
+                    <!-- Standard -->
+                    <div class="border-2 border-red-600 rounded-xl p-6 bg-white shadow-md flex flex-col relative">
+                        <span class="absolute -top-3 left-1/2 -translate-x-1/2 bg-red-600 text-white text-[10px] font-bold uppercase px-3 py-0.5 rounded-full">Recommended</span>
+                        <div class="text-xs font-bold text-red-600 uppercase tracking-wider">Standard</div>
+                        <h3 class="text-lg font-bold text-slate-900 mt-1">Core Sales BI Dashboard</h3>
+                        <div class="text-3xl font-extrabold text-slate-900 my-4">$1,100</div>
+                        <ul class="text-xs text-slate-600 space-y-2 mb-6 flex-grow">
+                            <li>✓ Multi-source Power BI (3 pages)</li>
+                            <li>✓ Star Schema SQL Data Model</li>
+                            <li>✓ 2 Revision Rounds</li>
+                            <li>✓ 10 Business Days delivery</li>
+                        </ul>
+                    </div>
+                    <!-- Premium -->
+                    <div class="border border-slate-200 rounded-xl p-6 bg-white flex flex-col">
+                        <div class="text-xs font-bold text-slate-500 uppercase tracking-wider">Premium</div>
+                        <h3 class="text-lg font-bold text-slate-900 mt-1">Full Pipeline & LTV Intel</h3>
+                        <div class="text-3xl font-extrabold text-slate-900 my-4">$2,200</div>
+                        <ul class="text-xs text-slate-600 space-y-2 mb-6 flex-grow">
+                            <li>✓ Automated Python ETL pipeline</li>
+                            <li>✓ Power BI (5 pages: RFM & Cohorts)</li>
+                            <li>✓ Video Training + 3 Revisions</li>
+                            <li>✓ 18 Business Days delivery</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Portfolio Evidence -->
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-6">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <h3 class="text-base font-bold text-slate-900">Portfolio Sample: Multi-Channel E-Commerce & RFM Model</h3>
+                        <span class="bg-amber-100 text-amber-800 text-xs font-bold px-2.5 py-1 rounded-full">Label: Simulated Work</span>
+                    </div>
+                    <p class="text-sm text-slate-700 mb-3">
+                        <strong>Result:</strong> Built a Python ETL pipeline ingesting 50,000+ logs into PostgreSQL Star Schema and authored Power BI DAX measures for RFM scoring. Identified top <strong>14% "VIP Champions"</strong> generating <strong>58% of net profit</strong>.
+                    </p>
+                    <a href="https://app.powerbi.com/view?r=mostafa_elsawahly_data_portfolio" target="_blank" class="inline-flex items-center gap-1 text-sm font-semibold text-red-600 hover:underline">
+                        View Interactive Power BI Showcase →
+                    </a>
+                </div>
+            </section>
+
+            <!-- SECTION 5 -->
+            <section id="s5" class="scroll-mt-16 page-break">
+                <div class="flex items-center gap-3 mb-6">
+                    <span class="bg-slate-900 text-white text-xs font-bold px-2.5 py-1 rounded">SECTION 5</span>
+                    <h2 class="text-2xl font-bold text-slate-900">Pricing Strategy & Cost Breakdown</h2>
+                </div>
+
+                <div class="overflow-x-auto border border-slate-200 rounded-xl mb-6">
+                    <table class="w-full text-left text-sm">
+                        <thead class="bg-slate-900 text-white text-xs uppercase tracking-wider">
+                            <tr>
+                                <th class="p-4">Task / Work Package</th>
+                                <th class="p-4 text-center">Est. Hours</th>
+                                <th class="p-4 text-center">Rate</th>
+                                <th class="p-4 text-right">Subtotal</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200 bg-white">
+                            <tr>
+                                <td class="p-4 font-medium">1. Data Audit & Source Connectors (Shopify, Stripe, CSV)</td>
+                                <td class="p-4 text-center">6 hrs</td>
+                                <td class="p-4 text-center">$35/hr</td>
+                                <td class="p-4 text-right font-semibold">$210</td>
+                            </tr>
+                            <tr>
+                                <td class="p-4 font-medium">2. ETL Pipeline & SQL Star Schema Modeling</td>
+                                <td class="p-4 text-center">10 hrs</td>
+                                <td class="p-4 text-center">$35/hr</td>
+                                <td class="p-4 text-right font-semibold">$350</td>
+                            </tr>
+                            <tr>
+                                <td class="p-4 font-medium">3. DAX Calculations & Measures (LTV, Cohorts, MoM)</td>
+                                <td class="p-4 text-center">8 hrs</td>
+                                <td class="p-4 text-center">$35/hr</td>
+                                <td class="p-4 text-right font-semibold">$280</td>
+                            </tr>
+                            <tr>
+                                <td class="p-4 font-medium">4. Executive Power BI Dashboard UI (3 Interactive Pages)</td>
+                                <td class="p-4 text-center">8 hrs</td>
+                                <td class="p-4 text-center">$35/hr</td>
+                                <td class="p-4 text-right font-semibold">$280</td>
+                            </tr>
+                            <tr>
+                                <td class="p-4 font-medium">5. Testing, Auto-Refresh & Handoff Documentation</td>
+                                <td class="p-4 text-center">4 hrs</td>
+                                <td class="p-4 text-center">$35/hr</td>
+                                <td class="p-4 text-right font-semibold">$140</td>
+                            </tr>
+                            <tr class="bg-slate-50 font-bold text-slate-900">
+                                <td class="p-4">Total Base Effort (Discounted Package: $1,100)</td>
+                                <td class="p-4 text-center">36 hrs</td>
+                                <td class="p-4 text-center">—</td>
+                                <td class="p-4 text-right">$1,260</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Gross-Up Box -->
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="bg-slate-900 text-white rounded-xl p-6">
+                        <h3 class="text-xs font-bold text-red-400 uppercase tracking-wider mb-3">Platform Fee Gross-Up Calculation</h3>
+                        <div class="space-y-2 text-sm text-slate-300">
+                            <div class="flex justify-between"><span>Base Package Cost:</span><span class="text-white font-semibold">$1,100.00</span></div>
+                            <div class="flex justify-between"><span>Contingency Buffer (10%):</span><span class="text-white font-semibold">$110.00</span></div>
+                            <div class="flex justify-between border-t border-slate-700 pt-2"><span>Net Amount Needed (D):</span><span class="text-white font-bold">$1,210.00</span></div>
+                            <div class="flex justify-between"><span>Upwork Platform Fee (E = 10%):</span><span class="text-slate-300">÷ (1 − 0.10)</span></div>
+                            <div class="flex justify-between border-t border-slate-700 pt-3 text-base font-extrabold text-red-400">
+                                <span>Final Client Quote (Rounded):</span>
+                                <span>$1,345 USD</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-6">
+                        <h3 class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-3">Payment Milestones</h3>
+                        <ul class="space-y-3 text-sm text-slate-700">
+                            <li class="flex justify-between"><span><strong>M1 (30%):</strong> Audit, Schema & ETL</span><span class="font-bold text-slate-900">$403.50</span></li>
+                            <li class="flex justify-between"><span><strong>M2 (40%):</strong> Data Model & DAX</span><span class="font-bold text-slate-900">$538.00</span></li>
+                            <li class="flex justify-between"><span><strong>M3 (30%):</strong> UI Polish & Handoff</span><span class="font-bold text-slate-900">$403.50</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 6 -->
+            <section id="s6" class="scroll-mt-16">
+                <div class="flex items-center gap-3 mb-6">
+                    <span class="bg-slate-900 text-white text-xs font-bold px-2.5 py-1 rounded">SECTION 6</span>
+                    <h2 class="text-2xl font-bold text-slate-900">Winning Client Proposal</h2>
+                </div>
+                <div class="bg-white border border-slate-200 rounded-xl p-6 space-y-4 text-sm text-slate-700 leading-relaxed">
+                    <div class="border-b border-slate-200 pb-4 flex flex-wrap justify-between gap-2">
+                        <div>
+                            <p><strong>To:</strong> Ahmed Al-Mansoori, VP of Operations · Omnia Retail Group</p>
+                            <p><strong>From:</strong> Mostafa Elsawahly (LR-2135-GIG-C2)</p>
+                        </div>
+                        <span class="text-xs bg-slate-100 text-slate-600 px-3 py-1 rounded-full self-start font-semibold">4-Week Timeline · $1,345 USD</span>
+                    </div>
+                    <p><strong>Understanding Your Problem:</strong> Manual reporting processes are costing your team 12+ hours weekly, while conflicting Shopify/Stripe figures and unaligned multi-currency transactions obscure executive visibility prior to your quarterly board meeting.</p>
+                    <p><strong>Proposed Solution & Challenge Solved:</strong> I will implement a Python (`pandas`) ETL validation staging layer that automatically detects schema mismatches and standardizes currencies before loading into a SQL Star Schema feeding a 3-page interactive Power BI dashboard.</p>
+                    <p><strong>Terms & Revisions:</strong> Includes 2 full rounds of feedback. Any new data source outside scope is handled via written Change Order ($40/hr).</p>
+                </div>
+            </section>
+
+            <!-- SECTION 7 -->
+            <section id="s7" class="scroll-mt-16 page-break">
+                <div class="flex items-center gap-3 mb-6">
+                    <span class="bg-slate-900 text-white text-xs font-bold px-2.5 py-1 rounded">SECTION 7</span>
+                    <h2 class="text-2xl font-bold text-slate-900">Client Twist & Delivery Plan</h2>
+                </div>
+                <div class="bg-amber-50 border border-amber-200 rounded-xl p-6 mb-6">
+                    <p class="text-xs font-bold text-amber-800 uppercase tracking-wider mb-1">Session 4 Twist Scenario</p>
+                    <p class="text-sm text-amber-900">Client requests an extra 4th data source (<strong>TikTok Shop ad performance</strong>) and asks to accelerate delivery by <strong>4 days</strong> ahead of an unscheduled investor call.</p>
+                </div>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="border-2 border-slate-900 rounded-xl p-5 bg-white">
+                        <span class="text-xs font-bold text-red-600 uppercase">Option A (Recommended)</span>
+                        <h3 class="font-bold text-slate-900 mt-1 mb-2">Priority Sprint Add-On</h3>
+                        <p class="text-sm text-slate-600">Add full TikTok Shop API integration & blended ROAS modeling as a rush add-on for <strong>+$280</strong> to meet the 4-day accelerated deadline.</p>
+                    </div>
+                    <div class="border border-slate-200 rounded-xl p-5 bg-white">
+                        <span class="text-xs font-bold text-slate-500 uppercase">Option B (Original Budget)</span>
+                        <h3 class="font-bold text-slate-900 mt-1 mb-2">CSV Bridge for Pitch</h3>
+                        <p class="text-sm text-slate-600">Deliver core dashboard 4 days early using a standardized TikTok Shop CSV template for the investor call, deferring automated API integration until Phase 2.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 8 -->
+            <section id="s8" class="scroll-mt-16">
+                <div class="flex items-center gap-3 mb-6">
+                    <span class="bg-slate-900 text-white text-xs font-bold px-2.5 py-1 rounded">SECTION 8</span>
+                    <h2 class="text-2xl font-bold text-slate-900">30-Day Freelance Launch Plan</h2>
+                </div>
+                <div class="grid sm:grid-cols-2 md:grid-cols-4 gap-4">
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-5">
+                        <div class="text-xs font-bold text-red-600 mb-1">WEEK 1</div>
+                        <div class="font-bold text-slate-900 text-sm mb-2">Profile & Assets</div>
+                        <p class="text-xs text-slate-600">Publish Upwork profile, upload 2 Power BI case studies, send 5 proposals.</p>
+                    </div>
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-5">
+                        <div class="text-xs font-bold text-red-600 mb-1">WEEK 2</div>
+                        <div class="font-bold text-slate-900 text-sm mb-2">Direct Outreach</div>
+                        <p class="text-xs text-slate-600">Send 10 Loom data audits, engage 20 founders on LinkedIn, book 2 calls.</p>
+                    </div>
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-5">
+                        <div class="text-xs font-bold text-red-600 mb-1">WEEK 3</div>
+                        <div class="font-bold text-slate-900 text-sm mb-2">Close & Negotiate</div>
+                        <p class="text-xs text-slate-600">Submit 8 high-intent proposals, host discovery calls, close 1st contract.</p>
+                    </div>
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-5">
+                        <div class="text-xs font-bold text-red-600 mb-1">WEEK 4</div>
+                        <div class="font-bold text-slate-900 text-sm mb-2">Deliver & Scale</div>
+                        <p class="text-xs text-slate-600">Deliver Phase 1, secure 5-star review, refine templates by conversion rate.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 9 -->
+            <section id="s9" class="scroll-mt-16 pt-8 border-t border-slate-200">
+                <div class="flex items-center gap-3 mb-4">
+                    <span class="bg-slate-900 text-white text-xs font-bold px-2.5 py-1 rounded">SECTION 9</span>
+                    <h2 class="text-2xl font-bold text-slate-900">Student Declaration</h2>
+                </div>
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-6">
+                    <p class="text-sm text-slate-700 italic mb-6">
+                        "I hereby declare that this Freelance Launch Kit represents my original work. All portfolio references, research data, and estimates have been honestly represented and appropriately categorized according to the program guidelines."
+                    </p>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
+                        <div>
+                            <p class="text-xs text-slate-400 uppercase">Full Name</p>
+                            <p class="font-bold text-slate-900">Mostafa Elsawahly</p>
+                        </div>
+                        <div>
+                            <p class="text-xs text-slate-400 uppercase">Student Code</p>
+                            <p class="font-bold text-slate-900">LR-2135-GIG-C2</p>
+                        </div>
+                        <div>
+                            <p class="text-xs text-slate-400 uppercase">Signature</p>
+                            <p class="font-bold text-red-600 font-serif italic">Mostafa Elsawahly</p>
+                        </div>
+                        <div>
+                            <p class="text-xs text-slate-400 uppercase">Date</p>
+                            <p class="font-bold text-slate-900">October 22, 2026</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- Footer -->
+        <footer class="bg-slate-900 text-slate-400 text-xs text-center py-6 px-4">
+            Nile University · Freelance Gig Program · Designed for Graduation Submission (FGP_DA-OPEN_Mostafa-Elsawahly)
+        </footer>
+    </div>
+
+</body>
+</html>
