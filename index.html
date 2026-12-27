@@ -2887,7 +2887,7 @@
   </dialog>
 
   <!-- BACKGROUND AUDIO -->
-  <audio id="bgMusic" src="audio/background.mp3" loop preload="auto"></audio>
+  <audio id="bgMusic" src="audio/background.mp3" loop autoplay preload="auto"></audio>
 
   <!-- UNIFIED FLOATING DOCKS -->
   <div class="utility-dock-left" id="utilityDockLeft">
@@ -3101,7 +3101,8 @@
               offScreen.add(el);
               return;
             }
-            if (seen.has(el) && !offScreen.has(el)) return;
+            if (seen.has(el)) return;
+            io.unobserve(el); // animate once: no more disappearing while scrolling
             offScreen.delete(el);
             seen.add(el);
 
@@ -3133,7 +3134,7 @@
               });
             }
           });
-        }, { threshold: 0.08 });
+        }, { threshold: 0 });
 
         document.querySelectorAll('.anim-el').forEach(function (el) { io.observe(el); });
       }
@@ -3772,15 +3773,19 @@
       audio.volume = 0.25;
       var userPaused = false;
       function start() { if (!userPaused) audio.play().catch(function () {}); }
-      var events = ['pointerup', 'touchend', 'keydown'];
+      var events = ['pointerdown', 'pointerup', 'click', 'touchend', 'keydown'];
       function firstTouch(e) {
         if (btn.contains(e.target)) return;
         start();
       }
-      events.forEach(function (n) { document.addEventListener(n, firstTouch); });
+      events.forEach(function (n) { document.addEventListener(n, firstTouch, true); });
       audio.addEventListener('playing', function () {
-        events.forEach(function (n) { document.removeEventListener(n, firstTouch); });
+        sync();
       });
+      // start on load, and resume if the browser or the tab paused it
+      document.addEventListener('visibilitychange', function () { if (!document.hidden) start(); });
+      window.addEventListener('pageshow', start);
+      start();
       btn.addEventListener('click', function () {
         userPaused = !audio.paused;
         if (userPaused) audio.pause(); else start();
