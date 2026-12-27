@@ -3105,6 +3105,9 @@
             io.unobserve(el); // animate once: no more disappearing while scrolling
             offScreen.delete(el);
             seen.add(el);
+            var waiting = el.style.opacity === '0';
+            el.style.opacity = '';
+            if (!waiting) return; // already on screen: never hide it again
 
             var delay = Math.min(batch++ * 70, 380);
             var dy = scrollingDown ? 28 : -28;
@@ -3136,7 +3139,14 @@
           });
         }, { threshold: 0 });
 
-        document.querySelectorAll('.anim-el').forEach(function (el) { io.observe(el); });
+        document.querySelectorAll('.anim-el').forEach(function (el) {
+          // hide only what is still below the fold, so nothing visible blinks
+          if (el.getBoundingClientRect().top >= window.innerHeight) el.style.opacity = '0';
+          io.observe(el);
+        });
+        window.addEventListener('beforeprint', function () {
+          document.querySelectorAll('.anim-el').forEach(function (el) { el.style.opacity = ''; });
+        });
       }
 
       /* Interactive Hero Data-Network Canvas */
