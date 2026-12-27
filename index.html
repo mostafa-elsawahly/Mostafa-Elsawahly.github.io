@@ -3785,7 +3785,18 @@
       // start on load, and resume if the browser or the tab paused it
       document.addEventListener('visibilitychange', function () { if (!document.hidden) start(); });
       window.addEventListener('pageshow', start);
-      start();
+      // Browsers block sound before a click/tap: if blocked, show an entry screen
+      function showGate() {
+        var gate = document.createElement('div');
+        gate.setAttribute('role', 'dialog');
+        gate.setAttribute('aria-label', 'Enter portfolio');
+        gate.style.cssText = 'position:fixed;inset:0;z-index:2147483647;display:flex;flex-direction:column;gap:16px;align-items:center;justify-content:center;background:rgba(5,5,8,.94);cursor:pointer';
+        gate.innerHTML = '<button type="button" class="btn btn-primary"><span>Enter Portfolio \u266A</span></button><span style="color:#ddd;font-size:14px">Tap anywhere to enter with music</span>';
+        gate.addEventListener('click', function () { start(); gate.remove(); });
+        document.body.appendChild(gate);
+        gate.querySelector('button').focus();
+      }
+      audio.play().catch(function (err) { if (err && err.name === 'NotAllowedError') showGate(); });
       btn.addEventListener('click', function () {
         userPaused = !audio.paused;
         if (userPaused) audio.pause(); else start();
