@@ -2887,7 +2887,7 @@
   </dialog>
 
   <!-- BACKGROUND AUDIO -->
-  <audio id="bgMusic" src="audio/background.mp3" loop autoplay preload="auto"></audio>
+  <audio id="bgMusic" src="audio/background.mp3" loop autoplay preload="auto" playsinline></audio>
 
   <!-- UNIFIED FLOATING DOCKS -->
   <div class="utility-dock-left" id="utilityDockLeft">
@@ -3766,48 +3766,88 @@
       update();
     })();
 
-    /* Background Music Controller */
+    /* Background Music Controller
+       Browsers may block autoplay with sound. This attempts playback immediately,
+       then resumes with sound on the first allowed user interaction. */
     (function () {
-      var audio = document.getElementById('bgMusic'), btn = document.getElementById('musicBtn');
-      if (!audio || !btn) return;
+      var audio = document.getElementById('bgMusic');
+      var btn = document.getElementById('musicBtn');
+      if (!audio) return;
+
       audio.volume = 0.25;
+      audio.muted = false;
+      audio.autoplay = true;
+      audio.loop = true;
+      audio.preload = 'auto';
+
       var userPaused = false;
-      function start() { if (!userPaused) audio.play().catch(function () {}); }
-      var events = ['pointerdown', 'pointerup', 'click', 'touchend', 'keydown'];
-      function firstTouch(e) {
-        if (btn.contains(e.target)) return;
-        start();
-      }
-      events.forEach(function (n) { document.addEventListener(n, firstTouch, true); });
-      audio.addEventListener('playing', function () {
-        sync();
-      });
-      // start on load, and resume if the browser or the tab paused it
-      document.addEventListener('visibilitychange', function () { if (!document.hidden) start(); });
-      window.addEventListener('pageshow', start);
-      // Try on first scroll too; browsers that block it start on the first click/tap
-      ['scroll', 'wheel', 'touchmove'].forEach(function (n) {
-        window.addEventListener(n, start, { once: true, passive: true });
-      });
-      audio.play().catch(function (err) {
-        if (!err || err.name !== 'NotAllowedError') return;
-        var hint = document.createElement('div');
-        hint.textContent = '\u266A Click or tap anywhere for music';
-        hint.style.cssText = 'position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:9999;padding:8px 16px;border-radius:999px;background:rgba(10,10,14,.9);color:#fff;font-size:13px;white-space:nowrap;pointer-events:none';
-        document.body.appendChild(hint);
-        audio.addEventListener('playing', function () { hint.remove(); }, { once: true });
-      });
-      btn.addEventListener('click', function () {
-        userPaused = !audio.paused;
-        if (userPaused) audio.pause(); else start();
-      });
+      var started = false;
+
       function sync() {
+        if (!btn) return;
         btn.setAttribute('aria-pressed', String(!audio.paused));
         btn.setAttribute('aria-label', audio.paused ? 'Play background music' : 'Pause background music');
+        btn.title = audio.paused ? 'Play background music' : 'Pause background music';
       }
+
+      function startMusic() {
+        if (userPaused) return;
+        audio.muted = false;
+        var attempt = audio.play();
+        if (attempt && typeof attempt.then === 'function') {
+          attempt.then(function () {
+            started = true;
+            sync();
+          }).catch(function () {
+            sync(); // Autoplay may be blocked by the browser until a user gesture.
+          });
+        }
+      }
+
+      // Try immediately when the page loads.
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', startMusic, { once: true });
+      } else {
+        startMusic();
+      }
+
+      // Retry after the first interaction if the browser blocked autoplay.
+      function firstInteraction() {
+        if (!started && !userPaused) startMusic();
+        ['pointerdown', 'touchstart', 'keydown', 'click', 'scroll', 'wheel'].forEach(function (eventName) {
+          document.removeEventListener(eventName, firstInteraction, true);
+        });
+      }
+      ['pointerdown', 'touchstart', 'keydown', 'click', 'scroll', 'wheel'].forEach(function (eventName) {
+        document.addEventListener(eventName, firstInteraction, true);
+      });
+
+      if (btn) {
+        btn.addEventListener('click', function () {
+          if (audio.paused) {
+            userPaused = false;
+            startMusic();
+          } else {
+            userPaused = true;
+            audio.pause();
+          }
+          sync();
+        });
+      }
+
       audio.addEventListener('play', sync);
       audio.addEventListener('pause', sync);
-      audio.addEventListener('error', function () { btn.hidden = true; });
+      audio.addEventListener('playing', function () { started = true; sync(); });
+      audio.addEventListener('error', function () {
+        if (btn) btn.hidden = true;
+      });
+      document.addEventListener('visibilitychange', function () {
+        if (!document.hidden && !userPaused && audio.paused) startMusic();
+      });
+      window.addEventListener('pageshow', function () {
+        if (!userPaused && audio.paused) startMusic();
+      });
+      sync();
     })();
 
     /* CV Modal Viewer (PDF.js) */
