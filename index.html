@@ -3785,18 +3785,18 @@
       // start on load, and resume if the browser or the tab paused it
       document.addEventListener('visibilitychange', function () { if (!document.hidden) start(); });
       window.addEventListener('pageshow', start);
-      // Browsers block sound before a click/tap: if blocked, show an entry screen
-      function showGate() {
-        var gate = document.createElement('div');
-        gate.setAttribute('role', 'dialog');
-        gate.setAttribute('aria-label', 'Enter portfolio');
-        gate.style.cssText = 'position:fixed;inset:0;z-index:2147483647;display:flex;flex-direction:column;gap:16px;align-items:center;justify-content:center;background:rgba(5,5,8,.94);cursor:pointer';
-        gate.innerHTML = '<button type="button" class="btn btn-primary"><span>Enter Portfolio \u266A</span></button><span style="color:#ddd;font-size:14px">Tap anywhere to enter with music</span>';
-        gate.addEventListener('click', function () { start(); gate.remove(); });
-        document.body.appendChild(gate);
-        gate.querySelector('button').focus();
-      }
-      audio.play().catch(function (err) { if (err && err.name === 'NotAllowedError') showGate(); });
+      // Try on first scroll too; browsers that block it start on the first click/tap
+      ['scroll', 'wheel', 'touchmove'].forEach(function (n) {
+        window.addEventListener(n, start, { once: true, passive: true });
+      });
+      audio.play().catch(function (err) {
+        if (!err || err.name !== 'NotAllowedError') return;
+        var hint = document.createElement('div');
+        hint.textContent = '\u266A Click or tap anywhere for music';
+        hint.style.cssText = 'position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:9999;padding:8px 16px;border-radius:999px;background:rgba(10,10,14,.9);color:#fff;font-size:13px;white-space:nowrap;pointer-events:none';
+        document.body.appendChild(hint);
+        audio.addEventListener('playing', function () { hint.remove(); }, { once: true });
+      });
       btn.addEventListener('click', function () {
         userPaused = !audio.paused;
         if (userPaused) audio.pause(); else start();
