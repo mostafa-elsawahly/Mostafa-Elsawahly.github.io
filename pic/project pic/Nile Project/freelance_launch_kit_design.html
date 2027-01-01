@@ -1,487 +1,1126 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Freelance Launch Kit - Mostafa Elsawahly (DA-OPEN)</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <style>
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: #f8fafc;
-            color: #0f172a;
+  <script>
+    (function () {
+      try {
+        var parentTheme = null;
+        if (window.parent && window.parent !== window) {
+          parentTheme = window.parent.document.documentElement.getAttribute('data-theme');
+          document.documentElement.setAttribute('data-embed', '1');
         }
-        @media print {
-            body {
-                background-color: white;
-            }
-            .no-print {
-                display: none !important;
-            }
-            .page-break {
-                page-break-before: always;
-            }
-            .shadow-lg, .shadow-md, .shadow-sm {
-                box-shadow: none !important;
-            }
-            .border {
-                border-color: #e2e8f0 !important;
-            }
+        var t = parentTheme || localStorage.getItem('theme');
+        if (t === 'light' || (!t && !parentTheme && window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches)) {
+          document.documentElement.setAttribute('data-theme', 'light');
         }
-    </style>
+      } catch (e) {}
+    })();
+  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Freelance Launch Kit — Mostafa Elsawahly (DA-OPEN)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* ══════════════════════════════════════════════════════
+       EXECUTIVE BI EDITION · WARM OBSIDIAN & CHAMPAGNE
+       Harmonized with mostafa-elsawahly.github.io
+       ══════════════════════════════════════════════════════ */
+    :root {
+      --bg: #090c12;
+      --bg-alt: #0d111a;
+      --surface: #121723;
+      --surface-2: #181f2e;
+      --surface-glass: rgba(14, 18, 28, 0.86);
+      --border: rgba(235, 228, 214, 0.10);
+      --border-strong: rgba(235, 228, 214, 0.21);
+      --fg: #f3f0e9;
+      --fg-muted: #9ea6b8;
+      --fg-subtle: #788298;
+
+      --gold: #e5b869;
+      --gold-bright: #f3d598;
+      --gold-soft: rgba(229, 184, 105, 0.12);
+      --gold-line: rgba(229, 184, 105, 0.34);
+      --gold-ink: #120d04;
+
+      --teal: #49c5b6;
+      --teal-soft: rgba(73, 197, 182, 0.11);
+      --teal-line: rgba(73, 197, 182, 0.30);
+
+      --success: #34d399;
+      --success-soft: rgba(52, 211, 153, 0.11);
+      --rose: #fb7185;
+      --rose-soft: rgba(251, 113, 133, 0.10);
+      --rose-line: rgba(251, 113, 133, 0.28);
+      --amber: #fbbf24;
+      --amber-soft: rgba(251, 191, 36, 0.11);
+      --amber-line: rgba(251, 191, 36, 0.30);
+
+      --grid-line: rgba(235, 228, 214, 0.036);
+      --shadow-sm: 0 2px 12px rgba(3, 5, 10, 0.30);
+      --shadow-md: 0 14px 34px rgba(3, 5, 10, 0.42);
+      --shadow-lg: 0 26px 64px rgba(3, 5, 10, 0.56);
+      --shadow-gold: 0 14px 36px rgba(229, 184, 105, 0.12);
+
+      --font-display: 'Sora', 'Figtree', system-ui, sans-serif;
+      --font-body: 'Figtree', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    :root[data-theme="light"] {
+      --bg: #f6f4ef;
+      --bg-alt: #edeae2;
+      --surface: #ffffff;
+      --surface-2: #f4f1ea;
+      --surface-glass: rgba(255, 255, 255, 0.90);
+      --border: rgba(20, 22, 29, 0.09);
+      --border-strong: rgba(20, 22, 29, 0.18);
+      --fg: #14161d;
+      --fg-muted: #505666;
+      --fg-subtle: #666d7e;
+
+      --gold: #8c6214;
+      --gold-bright: #b68422;
+      --gold-soft: rgba(140, 98, 20, 0.09);
+      --gold-line: rgba(140, 98, 20, 0.28);
+      --gold-ink: #ffffff;
+
+      --teal: #0d766b;
+      --teal-soft: rgba(13, 118, 107, 0.09);
+      --teal-line: rgba(13, 118, 107, 0.26);
+
+      --success: #047857;
+      --success-soft: rgba(4, 120, 87, 0.09);
+      --rose: #be123c;
+      --rose-soft: rgba(190, 18, 60, 0.07);
+      --rose-line: rgba(190, 18, 60, 0.22);
+      --amber: #b45309;
+      --amber-soft: rgba(180, 83, 9, 0.08);
+      --amber-line: rgba(180, 83, 9, 0.24);
+
+      --grid-line: rgba(20, 22, 29, 0.04);
+      --shadow-sm: 0 2px 10px rgba(20, 22, 29, 0.05);
+      --shadow-md: 0 12px 28px rgba(20, 22, 29, 0.08);
+      --shadow-lg: 0 24px 54px rgba(20, 22, 29, 0.12);
+      --shadow-gold: 0 14px 30px rgba(140, 98, 20, 0.10);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 68px; background: var(--bg); }
+    body {
+      font-family: var(--font-body);
+      background: var(--bg);
+      color: var(--fg);
+      line-height: 1.65;
+      font-size: 15.5px;
+      -webkit-font-smoothing: antialiased;
+      padding: 28px 18px 86px;
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 48px 48px;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+    html[data-embed="1"] body { padding: 14px 12px 76px; }
+    html[data-preview="mini"] body { padding: 0; background-image: none; }
+    html[data-preview="mini"] .doc-shell { border-radius: 0; border: 0; box-shadow: none; }
+    html[data-preview="mini"] .floating-actions { display: none !important; }
+
+    h1, h2, h3, h4 {
+      font-family: var(--font-display);
+      letter-spacing: -0.025em;
+      line-height: 1.18;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; border: 0; background: none; color: inherit; }
+    .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: rgba(128, 128, 128, 0.28); border-radius: 99px; }
+
+    /* Main Sheet */
+    .doc-shell {
+      max-width: 1020px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+    }
+
+    /* Hero Cover */
+    .doc-hero {
+      position: relative;
+      overflow: hidden;
+      padding: 46px 48px 38px;
+      background: linear-gradient(155deg, var(--surface-2) 0%, var(--bg-alt) 100%);
+      border-bottom: 1px solid var(--border);
+    }
+    :root[data-theme="light"] .doc-hero {
+      background: linear-gradient(155deg, #fbf9f4 0%, #f1ede4 100%);
+    }
+    .hero-orb {
+      position: absolute;
+      border-radius: 999px;
+      pointer-events: none;
+      filter: blur(64px);
+      opacity: 0.55;
+    }
+    .hero-orb-gold { width: 320px; height: 320px; top: -140px; right: -80px; background: var(--gold-soft); }
+    .hero-orb-teal { width: 280px; height: 280px; bottom: -140px; left: -80px; background: var(--teal-soft); }
+
+    .hero-inner { position: relative; z-index: 1; }
+    .hero-top {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; margin-bottom: 24px;
+    }
+    .program-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 14px; border-radius: 999px;
+      background: var(--gold-soft); border: 1px solid var(--gold-line);
+      color: var(--gold); font-family: var(--font-mono);
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+    }
+    .program-dot {
+      width: 7px; height: 7px; border-radius: 50%; background: var(--teal);
+      box-shadow: 0 0 0 3px var(--teal-soft);
+    }
+    .grad-pill {
+      font-family: var(--font-mono); font-size: 0.75rem; font-weight: 600;
+      color: var(--fg-muted); padding: 5px 12px; border-radius: 999px;
+      background: var(--surface); border: 1px solid var(--border);
+    }
+
+    .doc-hero h1 {
+      font-size: clamp(2rem, 4.4vw, 3.15rem);
+      font-weight: 800;
+      color: var(--fg);
+      margin-bottom: 14px;
+    }
+    .doc-hero h1 .accent {
+      background: linear-gradient(125deg, var(--gold) 0%, var(--gold-bright) 50%, var(--teal) 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .hero-lead {
+      max-width: 700px;
+      font-size: 1.04rem;
+      color: var(--fg-muted);
+      margin-bottom: 30px;
+    }
+    .hero-lead strong { color: var(--fg); font-weight: 600; }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
+    }
+    .meta-cell {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    .meta-label {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--fg-subtle);
+      margin-bottom: 4px;
+    }
+    .meta-val { font-size: 0.92rem; font-weight: 700; color: var(--fg); }
+    .meta-val.is-gold { color: var(--gold); font-family: var(--font-mono); }
+
+    /* Sticky Anchor Nav */
+    .doc-nav {
+      position: sticky; top: 0; z-index: 40;
+      display: flex; align-items: center; gap: 6px;
+      overflow-x: auto; scrollbar-width: none;
+      padding: 10px 28px;
+      background: var(--surface-glass);
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .doc-nav::-webkit-scrollbar { display: none; }
+    .doc-nav a {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--fg-muted);
+      padding: 6px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+      border: 1px solid transparent;
+      transition: all 0.2s var(--ease);
+    }
+    .doc-nav a:hover { color: var(--fg); background: var(--surface-2); }
+    .doc-nav a.is-active {
+      color: var(--gold);
+      background: var(--gold-soft);
+      border-color: var(--gold-line);
+    }
+
+    /* Main Content Flow */
+    .doc-body {
+      padding: 40px 48px 52px;
+      display: flex;
+      flex-direction: column;
+      gap: 44px;
+    }
+    .sec { scroll-margin-top: 64px; }
+    .sec-head {
+      display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+      margin-bottom: 20px; padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .sec-badge {
+      font-family: var(--font-mono);
+      font-size: 0.7rem; font-weight: 700;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      padding: 4px 10px; border-radius: 999px;
+      background: var(--gold-soft); border: 1px solid var(--gold-line);
+      color: var(--gold);
+    }
+    .sec-head h2 { font-size: clamp(1.25rem, 2.2vw, 1.55rem); font-weight: 700; color: var(--fg); }
+    .sub-heading {
+      font-size: 0.94rem; font-weight: 700; color: var(--fg);
+      margin-bottom: 12px; display: flex; align-items: center; gap: 8px;
+    }
+
+    /* Grids & Cards */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+    .grid-split { display: grid; grid-template-columns: 1.6fr 1fr; gap: 18px; }
+
+    .card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      transition: transform 0.24s var(--ease), border-color 0.24s var(--ease), box-shadow 0.24s var(--ease);
+    }
+    .card:hover { border-color: var(--border-strong); transform: translateY(-2px); box-shadow: var(--shadow-sm); }
+    .card-flat { background: var(--bg-alt); border: 1px solid var(--border); border-radius: 16px; padding: 22px; }
+    .card-eyebrow {
+      font-family: var(--font-mono); font-size: 0.7rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.08em;
+      color: var(--fg-subtle); margin-bottom: 12px;
+    }
+
+    .card-challenge {
+      background: linear-gradient(155deg, var(--rose-soft) 0%, var(--surface-2) 100%);
+      border: 1px solid var(--rose-line);
+      border-radius: 16px; padding: 22px;
+    }
+    .card-challenge .card-eyebrow { color: var(--rose); }
+
+    .card-twist {
+      background: linear-gradient(155deg, var(--amber-soft) 0%, var(--surface-2) 100%);
+      border: 1px solid var(--amber-line);
+      border-radius: 16px; padding: 20px 22px; margin-bottom: 18px;
+    }
+    .card-twist .card-eyebrow { color: var(--amber); margin-bottom: 6px; }
+
+    .card-executive {
+      background: linear-gradient(155deg, rgba(229, 184, 105, 0.09) 0%, var(--bg-alt) 100%);
+      border: 1px solid var(--gold-line);
+      border-radius: 16px; padding: 22px;
+      box-shadow: var(--shadow-gold);
+    }
+    .card-executive .card-eyebrow { color: var(--gold); }
+
+    /* Lists & Text */
+    .info-list { list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 0.91rem; color: var(--fg-muted); }
+    .info-list strong { color: var(--fg); font-weight: 600; }
+    .body-text { font-size: 0.92rem; color: var(--fg-muted); line-height: 1.7; }
+    .body-text strong { color: var(--fg); font-weight: 600; }
+    .body-text + .body-text { margin-top: 10px; }
+
+    /* Competitor Cards */
+    .comp-tag { font-family: var(--font-mono); font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 6px; }
+    .comp-tag.teal { color: var(--teal); }
+    .comp-tag.emerald { color: var(--success); }
+    .comp-tag.gold { color: var(--gold); }
+    .comp-title { font-size: 1rem; font-weight: 700; color: var(--fg); margin-bottom: 8px; }
+    .comp-price { font-family: var(--font-mono); font-size: 1.35rem; font-weight: 800; color: var(--fg); margin-bottom: 10px; }
+    .comp-price span { font-size: 0.75rem; font-weight: 500; color: var(--fg-muted); }
+    .pro-con { font-size: 0.82rem; color: var(--fg-muted); line-height: 1.5; }
+    .pro-con + .pro-con { margin-top: 4px; }
+    .pro-con .plus { color: var(--success); font-weight: 800; }
+    .pro-con .minus { color: var(--rose); font-weight: 800; }
+
+    /* Headline Banner */
+    .headline-box {
+      background: linear-gradient(90deg, var(--gold-soft) 0%, var(--surface-2) 100%);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--gold);
+      border-radius: 14px;
+      padding: 18px 22px;
+      margin-bottom: 18px;
+    }
+    .headline-box p:last-child { font-family: var(--font-display); font-size: 1.05rem; font-weight: 700; color: var(--fg); }
+
+    /* Channel List */
+    .channel-item { display: flex; gap: 10px; font-size: 0.88rem; color: var(--fg-muted); line-height: 1.55; }
+    .channel-item + .channel-item { margin-top: 12px; }
+    .channel-num { font-family: var(--font-mono); font-weight: 800; color: var(--gold); }
+    .channel-item strong { color: var(--fg); }
+
+    /* Packages */
+    .pkg-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px 22px;
+      display: flex; flex-direction: column;
+      position: relative;
+      transition: transform 0.25s var(--ease), border-color 0.25s var(--ease);
+    }
+    .pkg-card:hover { transform: translateY(-3px); border-color: var(--border-strong); }
+    .pkg-card.featured {
+      border: 2px solid var(--gold);
+      background: linear-gradient(165deg, var(--gold-soft) 0%, var(--surface-2) 48%);
+      box-shadow: var(--shadow-gold);
+    }
+    .rec-badge {
+      position: absolute; top: -11px; left: 50%; transform: translateX(-50%);
+      background: linear-gradient(135deg, var(--gold), var(--gold-bright));
+      color: var(--gold-ink);
+      font-family: var(--font-mono); font-size: 0.65rem; font-weight: 800;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      padding: 3px 12px; border-radius: 999px; white-space: nowrap;
+    }
+    .pkg-tier { font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--fg-subtle); }
+    .pkg-card.featured .pkg-tier { color: var(--gold); }
+    .pkg-name { font-size: 1.06rem; font-weight: 700; color: var(--fg); margin-top: 4px; }
+    .pkg-price { font-family: var(--font-mono); font-size: 1.9rem; font-weight: 800; color: var(--fg); margin: 14px 0; }
+    .pkg-list { list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 0.84rem; color: var(--fg-muted); }
+    .pkg-list li { display: flex; gap: 7px; align-items: baseline; }
+    .pkg-check { color: var(--teal); font-weight: 800; }
+
+    /* Evidence Box */
+    .evidence-box {
+      margin-top: 20px;
+      background: var(--bg-alt);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 22px;
+    }
+    .evidence-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+    .evidence-top h3 { font-size: 1.02rem; font-weight: 700; color: var(--fg); }
+    .sim-pill {
+      font-family: var(--font-mono); font-size: 0.7rem; font-weight: 700;
+      padding: 4px 11px; border-radius: 999px;
+      background: var(--amber-soft); border: 1px solid var(--amber-line); color: var(--amber);
+    }
+    .portfolio-cta {
+      display: inline-flex; align-items: center; gap: 8px;
+      margin-top: 14px;
+      padding: 8px 16px; border-radius: 999px;
+      background: var(--gold-soft); border: 1px solid var(--gold-line);
+      color: var(--gold); font-size: 0.85rem; font-weight: 700;
+      transition: all 0.2s var(--ease);
+    }
+    .portfolio-cta:hover { background: var(--gold); color: var(--gold-ink); transform: translateY(-1px); }
+
+    /* Ledger Table */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      background: var(--surface-2);
+      margin-bottom: 18px;
+    }
+    table { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.88rem; }
+    thead th {
+      background: var(--bg-alt);
+      color: var(--gold);
+      font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.08em;
+      padding: 14px 16px; border-bottom: 1px solid var(--border-strong);
+    }
+    tbody td { padding: 13px 16px; border-bottom: 1px solid var(--border); color: var(--fg-muted); }
+    tbody td.task { color: var(--fg); font-weight: 500; }
+    tbody tr:last-child td { border-bottom: 0; }
+    tbody tr.total-row td {
+      background: var(--gold-soft);
+      color: var(--fg); font-weight: 700;
+      border-top: 1px solid var(--gold-line);
+    }
+    .c { text-align: center; }
+    .r { text-align: right; font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-weight: 600; color: var(--fg); }
+
+    /* Gross-Up & Milestones */
+    .calc-list { display: flex; flex-direction: column; gap: 10px; font-size: 0.89rem; color: var(--fg-muted); }
+    .calc-row { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+    .calc-val { font-family: var(--font-mono); font-weight: 700; color: var(--fg); font-variant-numeric: tabular-nums; }
+    .calc-divider { border-top: 1px solid var(--border-strong); padding-top: 10px; margin-top: 2px; }
+    .calc-final {
+      border-top: 1px solid var(--gold-line); padding-top: 12px; margin-top: 4px;
+      font-size: 1rem; font-weight: 800; color: var(--gold);
+    }
+    .calc-final .calc-val { color: var(--gold); font-size: 1.12rem; }
+
+    /* Proposal Card */
+    .proposal-head {
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
+      padding-bottom: 16px; margin-bottom: 16px; border-bottom: 1px solid var(--border);
+    }
+    .timeline-pill {
+      font-family: var(--font-mono); font-size: 0.74rem; font-weight: 700;
+      padding: 5px 12px; border-radius: 999px; align-self: flex-start;
+      background: var(--teal-soft); border: 1px solid var(--teal-line); color: var(--teal);
+    }
+
+    /* Sprint Cards */
+    .week-num { font-family: var(--font-mono); font-size: 0.72rem; font-weight: 800; color: var(--gold); letter-spacing: 0.08em; margin-bottom: 5px; }
+    .week-title { font-size: 0.96rem; font-weight: 700; color: var(--fg); margin-bottom: 6px; }
+    .week-desc { font-size: 0.83rem; color: var(--fg-muted); line-height: 1.55; }
+
+    /* Declaration */
+    .decl-quote { font-size: 0.94rem; font-style: italic; color: var(--fg-muted); margin-bottom: 22px; line-height: 1.7; }
+    .sig-name {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-style: italic; font-weight: 700; font-size: 1.08rem;
+      color: var(--gold);
+    }
+
+    /* Footer */
+    .doc-footer {
+      background: var(--bg-alt);
+      border-top: 1px solid var(--border);
+      padding: 20px 28px;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--fg-subtle);
+    }
+
+    /* Floating Action Dock (Theme + PDF) */
+    .floating-actions {
+      position: fixed;
+      bottom: 20px; right: 20px; z-index: 50;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .fab-btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      height: 44px; padding: 0 18px; border-radius: 999px;
+      font-size: 0.84rem; font-weight: 700;
+      box-shadow: var(--shadow-md);
+      transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease), background 0.2s ease;
+    }
+    .fab-btn:hover { transform: translateY(-2px); }
+    .fab-theme {
+      width: 44px; padding: 0; justify-content: center;
+      background: var(--surface); border: 1px solid var(--border-strong); color: var(--gold);
+    }
+    .fab-print {
+      background: linear-gradient(135deg, var(--gold), var(--gold-bright));
+      color: var(--gold-ink);
+    }
+    .fab-theme .icon-sun { display: none; }
+    :root[data-theme="light"] .fab-theme .icon-sun { display: block; }
+    :root[data-theme="light"] .fab-theme .icon-moon { display: none; }
+
+    @media (max-width: 820px) {
+      .doc-hero, .doc-body { padding: 28px 22px; }
+      .doc-nav { padding: 10px 18px; }
+      .meta-grid, .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3, .grid-2, .grid-split { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 500px) {
+      .meta-grid, .grid-4 { grid-template-columns: 1fr; }
+      .floating-actions { bottom: 14px; right: 14px; }
+    }
+
+    /* Crisp White Print Layout */
+    @media print {
+      :root, :root[data-theme="light"] {
+        --bg: #ffffff;
+        --bg-alt: #f8fafc;
+        --surface: #ffffff;
+        --surface-2: #ffffff;
+        --border: #cbd5e1;
+        --border-strong: #94a3b8;
+        --fg: #0f172a;
+        --fg-muted: #334155;
+        --fg-subtle: #475569;
+        --gold: #8c6214;
+        --gold-bright: #8c6214;
+        --gold-soft: #fef9c3;
+        --gold-line: #ca8a04;
+        --gold-ink: #ffffff;
+        --teal: #0f766e;
+        --teal-soft: #f0fdfa;
+        --teal-line: #14b8a6;
+        --success: #047857;
+        --rose: #be123c;
+        --rose-soft: #fff1f2;
+        --rose-line: #fda4af;
+        --amber: #b45309;
+        --amber-soft: #fffbeb;
+        --amber-line: #fcd34d;
+      }
+      body { padding: 0; background: #ffffff !important; background-image: none !important; font-size: 13px; }
+      .no-print { display: none !important; }
+      .doc-shell { border: 0; box-shadow: none; border-radius: 0; max-width: 100%; }
+      .doc-hero { background: #f8fafc !important; padding: 28px 30px; }
+      .doc-hero h1 .accent { -webkit-text-fill-color: #8c6214; background: none; color: #8c6214; }
+      .doc-body { padding: 24px 30px; gap: 28px; }
+      .hero-orb { display: none; }
+      .card, .pkg-card, .card-executive { box-shadow: none !important; transform: none !important; opacity: 1 !important; }
+      .page-break { page-break-before: always; break-before: page; }
+    }
+  </style>
 </head>
-<body class="antialiased">
+<body>
 
-    <!-- Floating Action Bar (No Print) -->
-    <div class="no-print fixed bottom-6 right-6 z-50 flex gap-3">
-        <button onclick="window.print()" class="flex items-center gap-2 bg-slate-900 hover:bg-slate-800 text-white font-semibold py-3 px-5 rounded-full shadow-lg transition transform hover:-translate-y-0.5">
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
-            </svg>
-            Save as PDF / Print
-        </button>
-    </div>
+  <!-- Floating Action Bar (No Print) -->
+  <div class="floating-actions no-print">
+    <button type="button" class="fab-btn fab-theme" id="kitThemeBtn" aria-label="Toggle theme" title="Toggle Dark / Light theme">
+      <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+    </button>
+    <button type="button" class="fab-btn fab-print" onclick="window.print()">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+      </svg>
+      <span>Save as PDF / Print</span>
+    </button>
+  </div>
 
-    <!-- Main Container -->
-    <div class="max-w-5xl mx-auto my-8 bg-white shadow-xl rounded-2xl overflow-hidden border border-slate-200">
+  <!-- Main Container -->
+  <div class="doc-shell">
 
-        <!-- Hero / Cover Banner -->
-        <header class="bg-slate-900 text-white p-10 md:p-14 relative overflow-hidden">
-            <div class="absolute top-0 right-0 w-72 h-72 bg-red-600 rounded-full mix-blend-multiply filter blur-3xl opacity-20 -mr-20 -mt-20"></div>
-            <div class="absolute bottom-0 left-0 w-72 h-72 bg-blue-600 rounded-full mix-blend-multiply filter blur-3xl opacity-20 -ml-20 -mb-20"></div>
-            
-            <div class="relative z-10">
-                <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
-                    <span class="inline-flex items-center gap-2 bg-red-600/20 border border-red-500/40 text-red-300 text-xs font-bold uppercase tracking-wider px-3 py-1.5 rounded-full">
-                        Nile University · Freelance Gig Program
-                    </span>
-                    <span class="text-slate-400 text-sm font-medium">Graduation Project · 2026</span>
-                </div>
+    <!-- Hero / Cover Banner -->
+    <header class="doc-hero">
+      <div class="hero-orb hero-orb-gold" aria-hidden="true"></div>
+      <div class="hero-orb hero-orb-teal" aria-hidden="true"></div>
 
-                <h1 class="text-3xl md:text-5xl font-extrabold tracking-tight mb-4">
-                    My Freelance <span class="text-red-500">Launch Kit</span>
-                </h1>
-                <p class="text-slate-300 text-lg max-w-2xl mb-8">
-                    From Skills to Services. From Services to Freelance Opportunities. A complete commercial blueprint for the <strong class="text-white">Data Analysis Track (DA-OPEN)</strong>.
-                </p>
+      <div class="hero-inner">
+        <div class="hero-top">
+          <span class="program-pill">
+            <span class="program-dot" aria-hidden="true"></span>
+            Nile University · Freelance Gig Program
+          </span>
+          <span class="grad-pill">Graduation Project · 2026</span>
+        </div>
 
-                <!-- Student Metadata Grid -->
-                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 pt-6 border-t border-slate-800">
-                    <div>
-                        <p class="text-xs text-slate-400 uppercase tracking-wider">Student Name</p>
-                        <p class="font-semibold text-white mt-1">Mostafa Elsawahly</p>
-                    </div>
-                    <div>
-                        <p class="text-xs text-slate-400 uppercase tracking-wider">Student Code</p>
-                        <p class="font-semibold text-white mt-1">LR-2135-GIG-C2</p>
-                    </div>
-                    <div>
-                        <p class="text-xs text-slate-400 uppercase tracking-wider">Case ID & Track</p>
-                        <p class="font-semibold text-red-400 mt-1">DA-OPEN · Data Analysis</p>
-                    </div>
-                    <div>
-                        <p class="text-xs text-slate-400 uppercase tracking-wider">Submission Date</p>
-                        <p class="font-semibold text-white mt-1">October 22, 2026</p>
-                    </div>
-                </div>
+        <h1>My Freelance <span class="accent">Launch Kit</span></h1>
+        <p class="hero-lead">
+          From Skills to Services. From Services to Freelance Opportunities. A complete commercial blueprint for the <strong>Data Analysis Track (DA-OPEN)</strong>.
+        </p>
+
+        <!-- Student Metadata Grid -->
+        <div class="meta-grid">
+          <div class="meta-cell">
+            <div class="meta-label">Student Name</div>
+            <div class="meta-val">Mostafa Elsawahly</div>
+          </div>
+          <div class="meta-cell">
+            <div class="meta-label">Student Code</div>
+            <div class="meta-val mono">LR-2135-GIG-C2</div>
+          </div>
+          <div class="meta-cell">
+            <div class="meta-label">Case ID &amp; Track</div>
+            <div class="meta-val is-gold">DA-OPEN · Data Analysis</div>
+          </div>
+          <div class="meta-cell">
+            <div class="meta-label">Submission Date</div>
+            <div class="meta-val">October 22, 2026</div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Navigation Anchor Bar (No Print) -->
+    <nav class="doc-nav no-print" aria-label="Document sections">
+      <a href="#s1" class="is-active">§1 Selection</a>
+      <a href="#s2">§2 Research</a>
+      <a href="#s3">§3 Branding</a>
+      <a href="#s4">§4 Offer &amp; Portfolio</a>
+      <a href="#s5">§5 Pricing</a>
+      <a href="#s6">§6 Proposal</a>
+      <a href="#s7">§7 Client Twist</a>
+      <a href="#s8">§8 30-Day Plan</a>
+      <a href="#s9">§9 Declaration</a>
+    </nav>
+
+    <!-- Content Body -->
+    <main class="doc-body">
+
+      <!-- SECTION 1 -->
+      <section id="s1" class="sec">
+        <div class="sec-head">
+          <span class="sec-badge">Section 01</span>
+          <h2>Project Selection</h2>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-eyebrow">Selected Project Overview</div>
+            <ul class="info-list">
+              <li><strong>Project Title:</strong> End-to-End Sales &amp; Revenue Intelligence Dashboard &amp; Automated Analytics Pipeline</li>
+              <li><strong>Client Scenario:</strong> Omnia Retail Group (Multi-channel E-Commerce Retailer)</li>
+              <li><strong>Core Scope:</strong> Python/SQL ETL pipeline, Star Schema data model, interactive Power BI dashboard (RFM, cohorts, forecasting), and handoff docs.</li>
+            </ul>
+          </div>
+          <div class="card-challenge">
+            <div class="card-eyebrow">Mandatory Freelance Challenge</div>
+            <p class="body-text">
+              The client suffers from inconsistent data formats across Shopify, Stripe, and Google Sheets, manual weekly reporting taking <strong>12+ hours</strong>, and inaccurate multi-currency revenue attribution. The pipeline must be automated and executive-ready before an upcoming quarterly board meeting.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2 -->
+      <section id="s2" class="sec page-break">
+        <div class="sec-head">
+          <span class="sec-badge">Section 02</span>
+          <h2>Market Research &amp; Service Positioning</h2>
+        </div>
+
+        <h3 class="sub-heading">2.1 Competitor &amp; Market Analysis</h3>
+        <div class="grid-3" style="margin-bottom: 18px;">
+          <div class="card">
+            <div class="comp-tag teal">Upwork Top Rated (US)</div>
+            <div class="comp-title">Power BI &amp; Tableau Dashboards</div>
+            <div class="comp-price">$65/hr <span>(~$2,600)</span></div>
+            <p class="pro-con"><span class="plus">+</span> Polished visuals &amp; DAX.</p>
+            <p class="pro-con"><span class="minus">−</span> No automated ETL or raw data cleaning.</p>
+          </div>
+          <div class="card">
+            <div class="comp-tag emerald">Fiverr Pro (BI Specialist)</div>
+            <div class="comp-title">End-to-End Pipeline &amp; BI</div>
+            <div class="comp-price">$1,800 <span>fixed</span></div>
+            <p class="pro-con"><span class="plus">+</span> Includes DB integration.</p>
+            <p class="pro-con"><span class="minus">−</span> Only 1 revision &amp; no user training.</p>
+          </div>
+          <div class="card">
+            <div class="comp-tag gold">MENA Data Consultancy</div>
+            <div class="comp-title">Enterprise Warehouse &amp; BI</div>
+            <div class="comp-price">$4,500+ <span>fixed</span></div>
+            <p class="pro-con"><span class="plus">+</span> Strong governance.</p>
+            <p class="pro-con"><span class="minus">−</span> Too costly &amp; slow (8–10 weeks).</p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-eyebrow">2.2 Customer Persona</div>
+            <p style="font-size:1.05rem;font-weight:700;color:var(--fg);">Ahmed Al-Mansoori</p>
+            <p class="mono" style="font-size:0.75rem;color:var(--fg-subtle);margin:4px 0 12px;">VP of Operations &amp; E-Commerce · Omnia Retail Group (Dubai, Age 39)</p>
+            <p class="body-text"><strong>Goals:</strong> Automate weekly sales reporting, clarify customer retention &amp; LTV, optimize ad spend.</p>
+            <p class="body-text"><strong>Pain Points:</strong> 12+ hrs/week lost on manual VLOOKUPs, conflicting Shopify vs. Stripe revenue, no churn visibility.</p>
+          </div>
+          <div class="card-executive">
+            <div class="card-eyebrow">2.3 Freelance Service Card</div>
+            <p style="font-size:1.06rem;font-weight:700;color:var(--fg);margin-bottom:10px;">Automated Sales Intelligence Pipelines &amp; Executive Power BI Dashboards</p>
+            <p class="body-text"><strong>Problem Solved:</strong> Eliminates manual reporting overhead and data discrepancies via automated ETL pipelines.</p>
+            <p class="body-text"><strong style="color:var(--gold);">USP:</strong> "Decision-Ready Data Architecture" — Robust Python/SQL pipelines feeding actionable RFM customer intelligence.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 3 -->
+      <section id="s3" class="sec">
+        <div class="sec-head">
+          <span class="sec-badge">Section 03</span>
+          <h2>Personal Branding &amp; Presence</h2>
+        </div>
+
+        <div class="headline-box">
+          <div class="card-eyebrow" style="margin-bottom:4px;">Professional Headline</div>
+          <p>Senior Data Analyst &amp; BI Engineer | Power BI, SQL, Python, DAX | Automated ETL Pipelines &amp; Customer Intelligence (RFM/LTV)</p>
+        </div>
+
+        <div class="grid-split">
+          <div class="card">
+            <div class="card-eyebrow">Client-Focused Bio</div>
+            <p class="body-text">
+              Are manual spreadsheet reconciliations and conflicting sales reports slowing down your business decisions?
+            </p>
+            <p class="body-text">
+              I am <strong>Mostafa Elsawahly</strong>, a Data Analyst and Business Intelligence Engineer specializing in turning fragmented data into clear, automated analytics systems. Over the past 4+ years, I have helped e-commerce brands, SaaS companies, and retail operators unify their sales, customer, and financial metrics into dynamic Power BI dashboards.
+            </p>
+            <p class="body-text">
+              My toolkit includes Python for extraction/cleaning, SQL for Star Schema modeling, and advanced Power BI/DAX for interactive reporting. Let's unlock the true potential of your business data.
+            </p>
+          </div>
+          <div class="card">
+            <div class="card-eyebrow">Acquisition Channels</div>
+            <div class="channel-item">
+              <span class="channel-num">01</span>
+              <span><strong>Upwork &amp; LinkedIn:</strong> Optimized profiles showcasing real e-commerce BI case studies.</span>
             </div>
-        </header>
+            <div class="channel-item">
+              <span class="channel-num">02</span>
+              <span><strong>Cold Loom Audits:</strong> Personalized 3-min video audits sent to e-commerce founders highlighting quick data wins.</span>
+            </div>
+          </div>
+        </div>
+      </section>
 
-        <!-- Navigation Anchor Bar (No Print) -->
-        <nav class="no-print bg-slate-50 border-b border-slate-200 px-6 py-3 flex gap-4 overflow-x-auto text-xs font-semibold text-slate-600 sticky top-0 z-40">
-            <a href="#s1" class="hover:text-red-600 whitespace-nowrap">§1 Selection</a>
-            <a href="#s2" class="hover:text-red-600 whitespace-nowrap">§2 Research</a>
-            <a href="#s3" class="hover:text-red-600 whitespace-nowrap">§3 Branding</a>
-            <a href="#s4" class="hover:text-red-600 whitespace-nowrap">§4 Offer & Portfolio</a>
-            <a href="#s5" class="hover:text-red-600 whitespace-nowrap">§5 Pricing</a>
-            <a href="#s6" class="hover:text-red-600 whitespace-nowrap">§6 Proposal</a>
-            <a href="#s7" class="hover:text-red-600 whitespace-nowrap">§7 Client Twist</a>
-            <a href="#s8" class="hover:text-red-600 whitespace-nowrap">§8 30-Day Plan</a>
-            <a href="#s9" class="hover:text-red-600 whitespace-nowrap">§9 Declaration</a>
-        </nav>
+      <!-- SECTION 4 -->
+      <section id="s4" class="sec page-break">
+        <div class="sec-head">
+          <span class="sec-badge">Section 04</span>
+          <h2>Service Packages &amp; Portfolio</h2>
+        </div>
 
-        <!-- Content Body -->
-        <main class="p-8 md:p-12 space-y-14">
+        <div class="grid-3">
+          <div class="pkg-card">
+            <div class="pkg-tier">Basic</div>
+            <div class="pkg-name">Single Data Audit &amp; Clean</div>
+            <div class="pkg-price">$400</div>
+            <ul class="pkg-list">
+              <li><span class="pkg-check">✓</span> Cleaning &amp; single CSV/Excel report</li>
+              <li><span class="pkg-check">✓</span> Static executive summary</li>
+              <li><span class="pkg-check">✓</span> 1 Revision Round</li>
+              <li><span class="pkg-check">✓</span> 4 Business Days delivery</li>
+            </ul>
+          </div>
 
-            <!-- SECTION 1 -->
-            <section id="s1" class="scroll-mt-16">
-                <div class="flex items-center gap-3 mb-6">
-                    <span class="bg-slate-900 text-white text-xs font-bold px-2.5 py-1 rounded">SECTION 1</span>
-                    <h2 class="text-2xl font-bold text-slate-900">Project Selection</h2>
-                </div>
-                <div class="grid md:grid-cols-2 gap-6">
-                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-6">
-                        <h3 class="text-sm font-bold text-slate-500 uppercase tracking-wider mb-3">Selected Project Overview</h3>
-                        <ul class="space-y-3 text-sm text-slate-700">
-                            <li><strong class="text-slate-900">Project Title:</strong> End-to-End Sales & Revenue Intelligence Dashboard & Automated Analytics Pipeline</li>
-                            <li><strong class="text-slate-900">Client Scenario:</strong> Omnia Retail Group (Multi-channel E-Commerce Retailer)</li>
-                            <li><strong class="text-slate-900">Core Scope:</strong> Python/SQL ETL pipeline, Star Schema data model, interactive Power BI dashboard (RFM, cohorts, forecasting), and handoff docs.</li>
-                        </ul>
-                    </div>
-                    <div class="bg-red-50 border border-red-200 rounded-xl p-6">
-                        <h3 class="text-sm font-bold text-red-700 uppercase tracking-wider mb-3">Mandatory Freelance Challenge</h3>
-                        <p class="text-sm text-red-900 leading-relaxed">
-                            The client suffers from inconsistent data formats across Shopify, Stripe, and Google Sheets, manual weekly reporting taking <strong>12+ hours</strong>, and inaccurate multi-currency revenue attribution. The pipeline must be automated and executive-ready before an upcoming quarterly board meeting.
-                        </p>
-                    </div>
-                </div>
-            </section>
+          <div class="pkg-card featured">
+            <span class="rec-badge">Recommended</span>
+            <div class="pkg-tier">Standard</div>
+            <div class="pkg-name">Core Sales BI Dashboard</div>
+            <div class="pkg-price">$1,100</div>
+            <ul class="pkg-list">
+              <li><span class="pkg-check">✓</span> Multi-source Power BI (3 pages)</li>
+              <li><span class="pkg-check">✓</span> Star Schema SQL Data Model</li>
+              <li><span class="pkg-check">✓</span> 2 Revision Rounds</li>
+              <li><span class="pkg-check">✓</span> 10 Business Days delivery</li>
+            </ul>
+          </div>
 
-            <!-- SECTION 2 -->
-            <section id="s2" class="scroll-mt-16 page-break">
-                <div class="flex items-center gap-3 mb-6">
-                    <span class="bg-slate-900 text-white text-xs font-bold px-2.5 py-1 rounded">SECTION 2</span>
-                    <h2 class="text-2xl font-bold text-slate-900">Market Research & Service Positioning</h2>
-                </div>
+          <div class="pkg-card">
+            <div class="pkg-tier">Premium</div>
+            <div class="pkg-name">Full Pipeline &amp; LTV Intel</div>
+            <div class="pkg-price">$2,200</div>
+            <ul class="pkg-list">
+              <li><span class="pkg-check">✓</span> Automated Python ETL pipeline</li>
+              <li><span class="pkg-check">✓</span> Power BI (5 pages: RFM &amp; Cohorts)</li>
+              <li><span class="pkg-check">✓</span> Video Training + 3 Revisions</li>
+              <li><span class="pkg-check">✓</span> 18 Business Days delivery</li>
+            </ul>
+          </div>
+        </div>
 
-                <!-- Competitor Cards -->
-                <h3 class="text-base font-bold text-slate-800 mb-3">2.1 Competitor & Market Analysis</h3>
-                <div class="grid md:grid-cols-3 gap-4 mb-8">
-                    <div class="border border-slate-200 rounded-xl p-5 bg-white">
-                        <div class="text-xs font-bold text-blue-600 mb-1">Upwork Top Rated (US)</div>
-                        <div class="font-bold text-slate-900 mb-2">Power BI & Tableau Dashboards</div>
-                        <p class="text-lg font-extrabold text-slate-900 mb-2">$65/hr <span class="text-xs font-normal text-slate-500">(~$2,600)</span></p>
-                        <p class="text-xs text-slate-600"><strong class="text-emerald-600">+</strong> Polished visuals & DAX.</p>
-                        <p class="text-xs text-slate-600 mt-1"><strong class="text-red-600">-</strong> No automated ETL or raw data cleaning.</p>
-                    </div>
-                    <div class="border border-slate-200 rounded-xl p-5 bg-white">
-                        <div class="text-xs font-bold text-emerald-600 mb-1">Fiverr Pro (BI Specialist)</div>
-                        <div class="font-bold text-slate-900 mb-2">End-to-End Pipeline & BI</div>
-                        <p class="text-lg font-extrabold text-slate-900 mb-2">$1,800 <span class="text-xs font-normal text-slate-500">fixed</span></p>
-                        <p class="text-xs text-slate-600"><strong class="text-emerald-600">+</strong> Includes DB integration.</p>
-                        <p class="text-xs text-slate-600 mt-1"><strong class="text-red-600">-</strong> Only 1 revision & no user training.</p>
-                    </div>
-                    <div class="border border-slate-200 rounded-xl p-5 bg-white">
-                        <div class="text-xs font-bold text-purple-600 mb-1">MENA Data Consultancy</div>
-                        <div class="font-bold text-slate-900 mb-2">Enterprise Warehouse & BI</div>
-                        <p class="text-lg font-extrabold text-slate-900 mb-2">$4,500+ <span class="text-xs font-normal text-slate-500">fixed</span></p>
-                        <p class="text-xs text-slate-600"><strong class="text-emerald-600">+</strong> Strong governance.</p>
-                        <p class="text-xs text-slate-600 mt-1"><strong class="text-red-600">-</strong> Too costly & slow (8–10 weeks).</p>
-                    </div>
-                </div>
+        <div class="evidence-box">
+          <div class="evidence-top">
+            <h3>Portfolio Sample: Multi-Channel E-Commerce &amp; RFM Model</h3>
+            <span class="sim-pill">Label: Simulated Work</span>
+          </div>
+          <p class="body-text">
+            <strong>Result:</strong> Built a Python ETL pipeline ingesting 50,000+ logs into PostgreSQL Star Schema and authored Power BI DAX measures for RFM scoring. Identified top <strong>14% "VIP Champions"</strong> generating <strong>58% of net profit</strong>.
+          </p>
+          <a href="https://mostafa-elsawahly.github.io/#projects" target="_blank" rel="noopener noreferrer" class="portfolio-cta">
+            <span>View Live Portfolio &amp; BI Showcase</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </section>
 
-                <!-- Persona & Service Card -->
-                <div class="grid md:grid-cols-2 gap-6">
-                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-6">
-                        <h3 class="text-sm font-bold text-slate-500 uppercase tracking-wider mb-3">2.2 Customer Persona</h3>
-                        <p class="text-lg font-bold text-slate-900">Ahmed Al-Mansoori</p>
-                        <p class="text-xs text-slate-500 mb-4">VP of Operations & E-Commerce · Omnia Retail Group (Dubai, Age 39)</p>
-                        <div class="space-y-2 text-sm text-slate-700">
-                            <p><strong>Goals:</strong> Automate weekly sales reporting, clarify customer retention & LTV, optimize ad spend.</p>
-                            <p><strong>Pain Points:</strong> 12+ hrs/week lost on manual VLOOKUPs, conflicting Shopify vs. Stripe revenue, no churn visibility.</p>
-                        </div>
-                    </div>
-                    <div class="bg-slate-900 text-white rounded-xl p-6">
-                        <h3 class="text-xs font-bold text-red-400 uppercase tracking-wider mb-2">2.3 Freelance Service Card</h3>
-                        <p class="text-lg font-bold mb-3">Automated Sales Intelligence Pipelines & Executive Power BI Dashboards</p>
-                        <p class="text-sm text-slate-300 mb-3"><strong class="text-white">Problem Solved:</strong> Eliminates manual reporting overhead and data discrepancies via automated ETL pipelines.</p>
-                        <p class="text-sm text-slate-300"><strong class="text-red-400">USP:</strong> "Decision-Ready Data Architecture" — Robust Python/SQL pipelines feeding actionable RFM customer intelligence.</p>
-                    </div>
-                </div>
-            </section>
+      <!-- SECTION 5 -->
+      <section id="s5" class="sec page-break">
+        <div class="sec-head">
+          <span class="sec-badge">Section 05</span>
+          <h2>Pricing Strategy &amp; Cost Breakdown</h2>
+        </div>
 
-            <!-- SECTION 3 -->
-            <section id="s3" class="scroll-mt-16">
-                <div class="flex items-center gap-3 mb-6">
-                    <span class="bg-slate-900 text-white text-xs font-bold px-2.5 py-1 rounded">SECTION 3</span>
-                    <h2 class="text-2xl font-bold text-slate-900">Personal Branding & Presence</h2>
-                </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Task / Work Package</th>
+                <th class="c">Est. Hours</th>
+                <th class="c">Rate</th>
+                <th class="r">Subtotal</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="task">1. Data Audit &amp; Source Connectors (Shopify, Stripe, CSV)</td>
+                <td class="c mono">6 hrs</td>
+                <td class="c mono">$35/hr</td>
+                <td class="r">$210</td>
+              </tr>
+              <tr>
+                <td class="task">2. ETL Pipeline &amp; SQL Star Schema Modeling</td>
+                <td class="c mono">10 hrs</td>
+                <td class="c mono">$35/hr</td>
+                <td class="r">$350</td>
+              </tr>
+              <tr>
+                <td class="task">3. DAX Calculations &amp; Measures (LTV, Cohorts, MoM)</td>
+                <td class="c mono">8 hrs</td>
+                <td class="c mono">$35/hr</td>
+                <td class="r">$280</td>
+              </tr>
+              <tr>
+                <td class="task">4. Executive Power BI Dashboard UI (3 Interactive Pages)</td>
+                <td class="c mono">8 hrs</td>
+                <td class="c mono">$35/hr</td>
+                <td class="r">$280</td>
+              </tr>
+              <tr>
+                <td class="task">5. Testing, Auto-Refresh &amp; Handoff Documentation</td>
+                <td class="c mono">4 hrs</td>
+                <td class="c mono">$35/hr</td>
+                <td class="r">$140</td>
+              </tr>
+              <tr class="total-row">
+                <td>Total Base Effort (Discounted Package: $1,100)</td>
+                <td class="c mono">36 hrs</td>
+                <td class="c mono">—</td>
+                <td class="r" style="color:var(--gold);">$1,260</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
 
-                <div class="bg-gradient-to-r from-slate-50 to-slate-100 border-l-4 border-red-600 p-6 rounded-r-xl mb-6">
-                    <p class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">Professional Headline</p>
-                    <p class="text-lg font-bold text-slate-900">Senior Data Analyst & BI Engineer | Power BI, SQL, Python, DAX | Automated ETL Pipelines & Customer Intelligence (RFM/LTV)</p>
-                </div>
+        <div class="grid-2">
+          <div class="card-executive">
+            <div class="card-eyebrow">Platform Fee Gross-Up Calculation</div>
+            <div class="calc-list">
+              <div class="calc-row"><span>Base Package Cost:</span><span class="calc-val">$1,100.00</span></div>
+              <div class="calc-row"><span>Contingency Buffer (10%):</span><span class="calc-val">$110.00</span></div>
+              <div class="calc-row calc-divider"><span>Net Amount Needed (D):</span><span class="calc-val">$1,210.00</span></div>
+              <div class="calc-row"><span>Upwork Platform Fee (E = 10%):</span><span class="calc-val" style="color:var(--fg-muted);">÷ (1 − 0.10)</span></div>
+              <div class="calc-row calc-final"><span>Final Client Quote (Rounded):</span><span class="calc-val">$1,345 USD</span></div>
+            </div>
+          </div>
 
-                <div class="grid md:grid-cols-3 gap-6">
-                    <div class="md:col-span-2 bg-white border border-slate-200 rounded-xl p-6">
-                        <h3 class="text-sm font-bold text-slate-500 uppercase tracking-wider mb-3">Client-Focused Bio</h3>
-                        <p class="text-sm text-slate-700 leading-relaxed mb-3">
-                            Are manual spreadsheet reconciliations and conflicting sales reports slowing down your business decisions?
-                        </p>
-                        <p class="text-sm text-slate-700 leading-relaxed mb-3">
-                            I am <strong>Mostafa Elsawahly</strong>, a Data Analyst and Business Intelligence Engineer specializing in turning fragmented data into clear, automated analytics systems. Over the past 4+ years, I have helped e-commerce brands, SaaS companies, and retail operators unify their sales, customer, and financial metrics into dynamic Power BI dashboards.
-                        </p>
-                        <p class="text-sm text-slate-700 leading-relaxed">
-                            My toolkit includes Python for extraction/cleaning, SQL for Star Schema modeling, and advanced Power BI/DAX for interactive reporting. Let's unlock the true potential of your business data.
-                        </p>
-                    </div>
-                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-6">
-                        <h3 class="text-sm font-bold text-slate-500 uppercase tracking-wider mb-3">Acquisition Channels</h3>
-                        <ul class="space-y-3 text-sm text-slate-700">
-                            <li class="flex gap-2">
-                                <span class="text-red-600 font-bold">1.</span>
-                                <span><strong>Upwork & LinkedIn:</strong> Optimized profiles showcasing real e-commerce BI case studies.</span>
-                            </li>
-                            <li class="flex gap-2">
-                                <span class="text-red-600 font-bold">2.</span>
-                                <span><strong>Cold Loom Audits:</strong> Personalized 3-min video audits sent to e-commerce founders highlighting quick data wins.</span>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-            </section>
+          <div class="card">
+            <div class="card-eyebrow">Payment Milestones</div>
+            <div class="calc-list">
+              <div class="calc-row"><span><strong>M1 (30%):</strong> Audit, Schema &amp; ETL</span><span class="calc-val">$403.50</span></div>
+              <div class="calc-row"><span><strong>M2 (40%):</strong> Data Model &amp; DAX</span><span class="calc-val">$538.00</span></div>
+              <div class="calc-row"><span><strong>M3 (30%):</strong> UI Polish &amp; Handoff</span><span class="calc-val">$403.50</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
 
-            <!-- SECTION 4 -->
-            <section id="s4" class="scroll-mt-16 page-break">
-                <div class="flex items-center gap-3 mb-6">
-                    <span class="bg-slate-900 text-white text-xs font-bold px-2.5 py-1 rounded">SECTION 4</span>
-                    <h2 class="text-2xl font-bold text-slate-900">Service Packages & Portfolio</h2>
-                </div>
+      <!-- SECTION 6 -->
+      <section id="s6" class="sec">
+        <div class="sec-head">
+          <span class="sec-badge">Section 06</span>
+          <h2>Winning Client Proposal</h2>
+        </div>
+        <div class="card">
+          <div class="proposal-head">
+            <div class="body-text">
+              <p><strong>To:</strong> Ahmed Al-Mansoori, VP of Operations · Omnia Retail Group</p>
+              <p><strong>From:</strong> Mostafa Elsawahly (<span class="mono">LR-2135-GIG-C2</span>)</p>
+            </div>
+            <span class="timeline-pill">4-Week Timeline · $1,345 USD</span>
+          </div>
+          <p class="body-text"><strong>Understanding Your Problem:</strong> Manual reporting processes are costing your team 12+ hours weekly, while conflicting Shopify/Stripe figures and unaligned multi-currency transactions obscure executive visibility prior to your quarterly board meeting.</p>
+          <p class="body-text"><strong>Proposed Solution &amp; Challenge Solved:</strong> I will implement a Python (<span class="mono">pandas</span>) ETL validation staging layer that automatically detects schema mismatches and standardizes currencies before loading into a SQL Star Schema feeding a 3-page interactive Power BI dashboard.</p>
+          <p class="body-text"><strong>Terms &amp; Revisions:</strong> Includes 2 full rounds of feedback. Any new data source outside scope is handled via written Change Order ($40/hr).</p>
+        </div>
+      </section>
 
-                <!-- Packages Grid -->
-                <div class="grid md:grid-cols-3 gap-6 mb-8">
-                    <!-- Basic -->
-                    <div class="border border-slate-200 rounded-xl p-6 bg-white flex flex-col">
-                        <div class="text-xs font-bold text-slate-500 uppercase tracking-wider">Basic</div>
-                        <h3 class="text-lg font-bold text-slate-900 mt-1">Single Data Audit & Clean</h3>
-                        <div class="text-3xl font-extrabold text-slate-900 my-4">$400</div>
-                        <ul class="text-xs text-slate-600 space-y-2 mb-6 flex-grow">
-                            <li>✓ Cleaning & single CSV/Excel report</li>
-                            <li>✓ Static executive summary</li>
-                            <li>✓ 1 Revision Round</li>
-                            <li>✓ 4 Business Days delivery</li>
-                        </ul>
-                    </div>
-                    <!-- Standard -->
-                    <div class="border-2 border-red-600 rounded-xl p-6 bg-white shadow-md flex flex-col relative">
-                        <span class="absolute -top-3 left-1/2 -translate-x-1/2 bg-red-600 text-white text-[10px] font-bold uppercase px-3 py-0.5 rounded-full">Recommended</span>
-                        <div class="text-xs font-bold text-red-600 uppercase tracking-wider">Standard</div>
-                        <h3 class="text-lg font-bold text-slate-900 mt-1">Core Sales BI Dashboard</h3>
-                        <div class="text-3xl font-extrabold text-slate-900 my-4">$1,100</div>
-                        <ul class="text-xs text-slate-600 space-y-2 mb-6 flex-grow">
-                            <li>✓ Multi-source Power BI (3 pages)</li>
-                            <li>✓ Star Schema SQL Data Model</li>
-                            <li>✓ 2 Revision Rounds</li>
-                            <li>✓ 10 Business Days delivery</li>
-                        </ul>
-                    </div>
-                    <!-- Premium -->
-                    <div class="border border-slate-200 rounded-xl p-6 bg-white flex flex-col">
-                        <div class="text-xs font-bold text-slate-500 uppercase tracking-wider">Premium</div>
-                        <h3 class="text-lg font-bold text-slate-900 mt-1">Full Pipeline & LTV Intel</h3>
-                        <div class="text-3xl font-extrabold text-slate-900 my-4">$2,200</div>
-                        <ul class="text-xs text-slate-600 space-y-2 mb-6 flex-grow">
-                            <li>✓ Automated Python ETL pipeline</li>
-                            <li>✓ Power BI (5 pages: RFM & Cohorts)</li>
-                            <li>✓ Video Training + 3 Revisions</li>
-                            <li>✓ 18 Business Days delivery</li>
-                        </ul>
-                    </div>
-                </div>
+      <!-- SECTION 7 -->
+      <section id="s7" class="sec page-break">
+        <div class="sec-head">
+          <span class="sec-badge">Section 07</span>
+          <h2>Client Twist &amp; Delivery Plan</h2>
+        </div>
+        <div class="card-twist">
+          <div class="card-eyebrow">Session 4 Twist Scenario</div>
+          <p class="body-text">Client requests an extra 4th data source (<strong>TikTok Shop ad performance</strong>) and asks to accelerate delivery by <strong>4 days</strong> ahead of an unscheduled investor call.</p>
+        </div>
+        <div class="grid-2">
+          <div class="card-executive">
+            <div class="card-eyebrow">Option A (Recommended)</div>
+            <h3 style="font-size:1.02rem;font-weight:700;color:var(--fg);margin-bottom:8px;">Priority Sprint Add-On</h3>
+            <p class="body-text">Add full TikTok Shop API integration &amp; blended ROAS modeling as a rush add-on for <strong>+$280</strong> to meet the 4-day accelerated deadline.</p>
+          </div>
+          <div class="card">
+            <div class="card-eyebrow">Option B (Original Budget)</div>
+            <h3 style="font-size:1.02rem;font-weight:700;color:var(--fg);margin-bottom:8px;">CSV Bridge for Pitch</h3>
+            <p class="body-text">Deliver core dashboard 4 days early using a standardized TikTok Shop CSV template for the investor call, deferring automated API integration until Phase 2.</p>
+          </div>
+        </div>
+      </section>
 
-                <!-- Portfolio Evidence -->
-                <div class="bg-slate-50 border border-slate-200 rounded-xl p-6">
-                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-                        <h3 class="text-base font-bold text-slate-900">Portfolio Sample: Multi-Channel E-Commerce & RFM Model</h3>
-                        <span class="bg-amber-100 text-amber-800 text-xs font-bold px-2.5 py-1 rounded-full">Label: Simulated Work</span>
-                    </div>
-                    <p class="text-sm text-slate-700 mb-3">
-                        <strong>Result:</strong> Built a Python ETL pipeline ingesting 50,000+ logs into PostgreSQL Star Schema and authored Power BI DAX measures for RFM scoring. Identified top <strong>14% "VIP Champions"</strong> generating <strong>58% of net profit</strong>.
-                    </p>
-                    <a href="https://app.powerbi.com/view?r=mostafa_elsawahly_data_portfolio" target="_blank" class="inline-flex items-center gap-1 text-sm font-semibold text-red-600 hover:underline">
-                        View Interactive Power BI Showcase →
-                    </a>
-                </div>
-            </section>
+      <!-- SECTION 8 -->
+      <section id="s8" class="sec">
+        <div class="sec-head">
+          <span class="sec-badge">Section 08</span>
+          <h2>30-Day Freelance Launch Plan</h2>
+        </div>
+        <div class="grid-4">
+          <div class="card">
+            <div class="week-num">WEEK 01</div>
+            <div class="week-title">Profile &amp; Assets</div>
+            <p class="week-desc">Publish Upwork profile, upload 2 Power BI case studies, send 5 proposals.</p>
+          </div>
+          <div class="card">
+            <div class="week-num">WEEK 02</div>
+            <div class="week-title">Direct Outreach</div>
+            <p class="week-desc">Send 10 Loom data audits, engage 20 founders on LinkedIn, book 2 calls.</p>
+          </div>
+          <div class="card">
+            <div class="week-num">WEEK 03</div>
+            <div class="week-title">Close &amp; Negotiate</div>
+            <p class="week-desc">Submit 8 high-intent proposals, host discovery calls, close 1st contract.</p>
+          </div>
+          <div class="card">
+            <div class="week-num">WEEK 04</div>
+            <div class="week-title">Deliver &amp; Scale</div>
+            <p class="week-desc">Deliver Phase 1, secure 5-star review, refine templates by conversion rate.</p>
+          </div>
+        </div>
+      </section>
 
-            <!-- SECTION 5 -->
-            <section id="s5" class="scroll-mt-16 page-break">
-                <div class="flex items-center gap-3 mb-6">
-                    <span class="bg-slate-900 text-white text-xs font-bold px-2.5 py-1 rounded">SECTION 5</span>
-                    <h2 class="text-2xl font-bold text-slate-900">Pricing Strategy & Cost Breakdown</h2>
-                </div>
+      <!-- SECTION 9 -->
+      <section id="s9" class="sec" style="padding-top:12px;">
+        <div class="sec-head">
+          <span class="sec-badge">Section 09</span>
+          <h2>Student Declaration</h2>
+        </div>
+        <div class="card-flat">
+          <p class="decl-quote">
+            "I hereby declare that this Freelance Launch Kit represents my original work. All portfolio references, research data, and estimates have been honestly represented and appropriately categorized according to the program guidelines."
+          </p>
+          <div class="grid-4">
+            <div>
+              <div class="meta-label">Full Name</div>
+              <div class="meta-val">Mostafa Elsawahly</div>
+            </div>
+            <div>
+              <div class="meta-label">Student Code</div>
+              <div class="meta-val mono">LR-2135-GIG-C2</div>
+            </div>
+            <div>
+              <div class="meta-label">Signature</div>
+              <div class="sig-name">Mostafa Elsawahly</div>
+            </div>
+            <div>
+              <div class="meta-label">Date</div>
+              <div class="meta-val">October 22, 2026</div>
+            </div>
+          </div>
+        </div>
+      </section>
 
-                <div class="overflow-x-auto border border-slate-200 rounded-xl mb-6">
-                    <table class="w-full text-left text-sm">
-                        <thead class="bg-slate-900 text-white text-xs uppercase tracking-wider">
-                            <tr>
-                                <th class="p-4">Task / Work Package</th>
-                                <th class="p-4 text-center">Est. Hours</th>
-                                <th class="p-4 text-center">Rate</th>
-                                <th class="p-4 text-right">Subtotal</th>
-                            </tr>
-                        </thead>
-                        <tbody class="divide-y divide-slate-200 bg-white">
-                            <tr>
-                                <td class="p-4 font-medium">1. Data Audit & Source Connectors (Shopify, Stripe, CSV)</td>
-                                <td class="p-4 text-center">6 hrs</td>
-                                <td class="p-4 text-center">$35/hr</td>
-                                <td class="p-4 text-right font-semibold">$210</td>
-                            </tr>
-                            <tr>
-                                <td class="p-4 font-medium">2. ETL Pipeline & SQL Star Schema Modeling</td>
-                                <td class="p-4 text-center">10 hrs</td>
-                                <td class="p-4 text-center">$35/hr</td>
-                                <td class="p-4 text-right font-semibold">$350</td>
-                            </tr>
-                            <tr>
-                                <td class="p-4 font-medium">3. DAX Calculations & Measures (LTV, Cohorts, MoM)</td>
-                                <td class="p-4 text-center">8 hrs</td>
-                                <td class="p-4 text-center">$35/hr</td>
-                                <td class="p-4 text-right font-semibold">$280</td>
-                            </tr>
-                            <tr>
-                                <td class="p-4 font-medium">4. Executive Power BI Dashboard UI (3 Interactive Pages)</td>
-                                <td class="p-4 text-center">8 hrs</td>
-                                <td class="p-4 text-center">$35/hr</td>
-                                <td class="p-4 text-right font-semibold">$280</td>
-                            </tr>
-                            <tr>
-                                <td class="p-4 font-medium">5. Testing, Auto-Refresh & Handoff Documentation</td>
-                                <td class="p-4 text-center">4 hrs</td>
-                                <td class="p-4 text-center">$35/hr</td>
-                                <td class="p-4 text-right font-semibold">$140</td>
-                            </tr>
-                            <tr class="bg-slate-50 font-bold text-slate-900">
-                                <td class="p-4">Total Base Effort (Discounted Package: $1,100)</td>
-                                <td class="p-4 text-center">36 hrs</td>
-                                <td class="p-4 text-center">—</td>
-                                <td class="p-4 text-right">$1,260</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
+    </main>
 
-                <!-- Gross-Up Box -->
-                <div class="grid md:grid-cols-2 gap-6">
-                    <div class="bg-slate-900 text-white rounded-xl p-6">
-                        <h3 class="text-xs font-bold text-red-400 uppercase tracking-wider mb-3">Platform Fee Gross-Up Calculation</h3>
-                        <div class="space-y-2 text-sm text-slate-300">
-                            <div class="flex justify-between"><span>Base Package Cost:</span><span class="text-white font-semibold">$1,100.00</span></div>
-                            <div class="flex justify-between"><span>Contingency Buffer (10%):</span><span class="text-white font-semibold">$110.00</span></div>
-                            <div class="flex justify-between border-t border-slate-700 pt-2"><span>Net Amount Needed (D):</span><span class="text-white font-bold">$1,210.00</span></div>
-                            <div class="flex justify-between"><span>Upwork Platform Fee (E = 10%):</span><span class="text-slate-300">÷ (1 − 0.10)</span></div>
-                            <div class="flex justify-between border-t border-slate-700 pt-3 text-base font-extrabold text-red-400">
-                                <span>Final Client Quote (Rounded):</span>
-                                <span>$1,345 USD</span>
-                            </div>
-                        </div>
-                    </div>
+    <!-- Footer -->
+    <footer class="doc-footer">
+      Nile University · Freelance Gig Program · Graduation Submission (FGP_DA-OPEN_Mostafa-Elsawahly)
+    </footer>
+  </div>
 
-                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-6">
-                        <h3 class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-3">Payment Milestones</h3>
-                        <ul class="space-y-3 text-sm text-slate-700">
-                            <li class="flex justify-between"><span><strong>M1 (30%):</strong> Audit, Schema & ETL</span><span class="font-bold text-slate-900">$403.50</span></li>
-                            <li class="flex justify-between"><span><strong>M2 (40%):</strong> Data Model & DAX</span><span class="font-bold text-slate-900">$538.00</span></li>
-                            <li class="flex justify-between"><span><strong>M3 (30%):</strong> UI Polish & Handoff</span><span class="font-bold text-slate-900">$403.50</span></li>
-                        </ul>
-                    </div>
-                </div>
-            </section>
+  <script>
+    (function () {
+      var html = document.documentElement;
+      var themeBtn = document.getElementById('kitThemeBtn');
 
-            <!-- SECTION 6 -->
-            <section id="s6" class="scroll-mt-16">
-                <div class="flex items-center gap-3 mb-6">
-                    <span class="bg-slate-900 text-white text-xs font-bold px-2.5 py-1 rounded">SECTION 6</span>
-                    <h2 class="text-2xl font-bold text-slate-900">Winning Client Proposal</h2>
-                </div>
-                <div class="bg-white border border-slate-200 rounded-xl p-6 space-y-4 text-sm text-slate-700 leading-relaxed">
-                    <div class="border-b border-slate-200 pb-4 flex flex-wrap justify-between gap-2">
-                        <div>
-                            <p><strong>To:</strong> Ahmed Al-Mansoori, VP of Operations · Omnia Retail Group</p>
-                            <p><strong>From:</strong> Mostafa Elsawahly (LR-2135-GIG-C2)</p>
-                        </div>
-                        <span class="text-xs bg-slate-100 text-slate-600 px-3 py-1 rounded-full self-start font-semibold">4-Week Timeline · $1,345 USD</span>
-                    </div>
-                    <p><strong>Understanding Your Problem:</strong> Manual reporting processes are costing your team 12+ hours weekly, while conflicting Shopify/Stripe figures and unaligned multi-currency transactions obscure executive visibility prior to your quarterly board meeting.</p>
-                    <p><strong>Proposed Solution & Challenge Solved:</strong> I will implement a Python (`pandas`) ETL validation staging layer that automatically detects schema mismatches and standardizes currencies before loading into a SQL Star Schema feeding a 3-page interactive Power BI dashboard.</p>
-                    <p><strong>Terms & Revisions:</strong> Includes 2 full rounds of feedback. Any new data source outside scope is handled via written Change Order ($40/hr).</p>
-                </div>
-            </section>
+      if (themeBtn) {
+        themeBtn.addEventListener('click', function () {
+          var isLight = html.getAttribute('data-theme') === 'light';
+          if (isLight) html.removeAttribute('data-theme');
+          else html.setAttribute('data-theme', 'light');
+          if (!html.hasAttribute('data-embed')) {
+            try { localStorage.setItem('theme', isLight ? 'dark' : 'light'); } catch (e) {}
+          }
+        });
+      }
 
-            <!-- SECTION 7 -->
-            <section id="s7" class="scroll-mt-16 page-break">
-                <div class="flex items-center gap-3 mb-6">
-                    <span class="bg-slate-900 text-white text-xs font-bold px-2.5 py-1 rounded">SECTION 7</span>
-                    <h2 class="text-2xl font-bold text-slate-900">Client Twist & Delivery Plan</h2>
-                </div>
-                <div class="bg-amber-50 border border-amber-200 rounded-xl p-6 mb-6">
-                    <p class="text-xs font-bold text-amber-800 uppercase tracking-wider mb-1">Session 4 Twist Scenario</p>
-                    <p class="text-sm text-amber-900">Client requests an extra 4th data source (<strong>TikTok Shop ad performance</strong>) and asks to accelerate delivery by <strong>4 days</strong> ahead of an unscheduled investor call.</p>
-                </div>
-                <div class="grid md:grid-cols-2 gap-6">
-                    <div class="border-2 border-slate-900 rounded-xl p-5 bg-white">
-                        <span class="text-xs font-bold text-red-600 uppercase">Option A (Recommended)</span>
-                        <h3 class="font-bold text-slate-900 mt-1 mb-2">Priority Sprint Add-On</h3>
-                        <p class="text-sm text-slate-600">Add full TikTok Shop API integration & blended ROAS modeling as a rush add-on for <strong>+$280</strong> to meet the 4-day accelerated deadline.</p>
-                    </div>
-                    <div class="border border-slate-200 rounded-xl p-5 bg-white">
-                        <span class="text-xs font-bold text-slate-500 uppercase">Option B (Original Budget)</span>
-                        <h3 class="font-bold text-slate-900 mt-1 mb-2">CSV Bridge for Pitch</h3>
-                        <p class="text-sm text-slate-600">Deliver core dashboard 4 days early using a standardized TikTok Shop CSV template for the investor call, deferring automated API integration until Phase 2.</p>
-                    </div>
-                </div>
-            </section>
+      /* Active section highlight on scroll */
+      var navLinks = document.querySelectorAll('.doc-nav a[href^="#"]');
+      var sections = Array.prototype.map.call(navLinks, function (a) {
+        return document.getElementById(a.getAttribute('href').slice(1));
+      });
+      function syncNav() {
+        if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 24) {
+          navLinks.forEach(function (a, idx) { a.classList.toggle('is-active', idx === navLinks.length - 1); });
+          return;
+        }
+        var y = window.scrollY + 120;
+        var active = 0;
+        sections.forEach(function (sec, idx) {
+          if (sec && sec.offsetTop <= y) active = idx;
+        });
+        navLinks.forEach(function (a, idx) {
+          a.classList.toggle('is-active', idx === active);
+        });
+      }
+      window.addEventListener('scroll', syncNav, { passive: true });
+      syncNav();
 
-            <!-- SECTION 8 -->
-            <section id="s8" class="scroll-mt-16">
-                <div class="flex items-center gap-3 mb-6">
-                    <span class="bg-slate-900 text-white text-xs font-bold px-2.5 py-1 rounded">SECTION 8</span>
-                    <h2 class="text-2xl font-bold text-slate-900">30-Day Freelance Launch Plan</h2>
-                </div>
-                <div class="grid sm:grid-cols-2 md:grid-cols-4 gap-4">
-                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-5">
-                        <div class="text-xs font-bold text-red-600 mb-1">WEEK 1</div>
-                        <div class="font-bold text-slate-900 text-sm mb-2">Profile & Assets</div>
-                        <p class="text-xs text-slate-600">Publish Upwork profile, upload 2 Power BI case studies, send 5 proposals.</p>
-                    </div>
-                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-5">
-                        <div class="text-xs font-bold text-red-600 mb-1">WEEK 2</div>
-                        <div class="font-bold text-slate-900 text-sm mb-2">Direct Outreach</div>
-                        <p class="text-xs text-slate-600">Send 10 Loom data audits, engage 20 founders on LinkedIn, book 2 calls.</p>
-                    </div>
-                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-5">
-                        <div class="text-xs font-bold text-red-600 mb-1">WEEK 3</div>
-                        <div class="font-bold text-slate-900 text-sm mb-2">Close & Negotiate</div>
-                        <p class="text-xs text-slate-600">Submit 8 high-intent proposals, host discovery calls, close 1st contract.</p>
-                    </div>
-                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-5">
-                        <div class="text-xs font-bold text-red-600 mb-1">WEEK 4</div>
-                        <div class="font-bold text-slate-900 text-sm mb-2">Deliver & Scale</div>
-                        <p class="text-xs text-slate-600">Deliver Phase 1, secure 5-star review, refine templates by conversion rate.</p>
-                    </div>
-                </div>
-            </section>
+      /* Bidirectional Scroll Reveal (up & down — respects print & mini inline preview) */
+      if (Element.prototype.animate && 'IntersectionObserver' in window && !html.hasAttribute('data-preview') && !(window.self !== window.top && window.innerWidth <= 700)) {
+        var ease = 'cubic-bezier(0.22, 1, 0.36, 1)';
+        var lastScrollY = window.scrollY;
+        var scrollingDown = true;
+        window.addEventListener('scroll', function () {
+          if (window.scrollY !== lastScrollY) scrollingDown = window.scrollY > lastScrollY;
+          lastScrollY = window.scrollY;
+        }, { passive: true });
 
-            <!-- SECTION 9 -->
-            <section id="s9" class="scroll-mt-16 pt-8 border-t border-slate-200">
-                <div class="flex items-center gap-3 mb-4">
-                    <span class="bg-slate-900 text-white text-xs font-bold px-2.5 py-1 rounded">SECTION 9</span>
-                    <h2 class="text-2xl font-bold text-slate-900">Student Declaration</h2>
-                </div>
-                <div class="bg-slate-50 border border-slate-200 rounded-xl p-6">
-                    <p class="text-sm text-slate-700 italic mb-6">
-                        "I hereby declare that this Freelance Launch Kit represents my original work. All portfolio references, research data, and estimates have been honestly represented and appropriately categorized according to the program guidelines."
-                    </p>
-                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
-                        <div>
-                            <p class="text-xs text-slate-400 uppercase">Full Name</p>
-                            <p class="font-bold text-slate-900">Mostafa Elsawahly</p>
-                        </div>
-                        <div>
-                            <p class="text-xs text-slate-400 uppercase">Student Code</p>
-                            <p class="font-bold text-slate-900">LR-2135-GIG-C2</p>
-                        </div>
-                        <div>
-                            <p class="text-xs text-slate-400 uppercase">Signature</p>
-                            <p class="font-bold text-red-600 font-serif italic">Mostafa Elsawahly</p>
-                        </div>
-                        <div>
-                            <p class="text-xs text-slate-400 uppercase">Date</p>
-                            <p class="font-bold text-slate-900">October 22, 2026</p>
-                        </div>
-                    </div>
-                </div>
-            </section>
+        var targets = document.querySelectorAll('.sec-head, .card, .card-challenge, .card-twist, .card-executive, .pkg-card, .evidence-box, .table-wrap, .headline-box, .card-flat');
 
-        </main>
+        var resetIO = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            var el = e.target;
+            if (e.isIntersecting) return;
+            if (el._scrollAnim) { el._scrollAnim.cancel(); el._scrollAnim = null; }
+            el.style.opacity = '0';
+          });
+        }, { rootMargin: '50px 0px 50px 0px', threshold: 0 });
 
-        <!-- Footer -->
-        <footer class="bg-slate-900 text-slate-400 text-xs text-center py-6 px-4">
-            Nile University · Freelance Gig Program · Designed for Graduation Submission (FGP_DA-OPEN_Mostafa-Elsawahly)
-        </footer>
-    </div>
+        var enterIO = new IntersectionObserver(function (entries) {
+          var batch = 0;
+          entries.forEach(function (e) {
+            var el = e.target;
+            if (!e.isIntersecting) return;
+            var waiting = el.style.opacity === '0';
+            el.style.opacity = '';
+            if (!waiting) return;
+            if (el._scrollAnim) el._scrollAnim.cancel();
+            var dy = scrollingDown ? 20 : -20;
+            var delay = Math.min(batch++ * 55, 220);
+            el._scrollAnim = el.animate(
+              [
+                { opacity: 0, transform: 'translateY(' + dy + 'px) scale(0.98)' },
+                { opacity: 1, transform: 'translateY(0) scale(1)' }
+              ],
+              { duration: 480, delay: delay, easing: ease, fill: 'backwards' }
+            );
+            el._scrollAnim.onfinish = function () { el._scrollAnim = null; };
+          });
+        }, { threshold: 0 });
 
+        targets.forEach(function (el) {
+          var r = el.getBoundingClientRect();
+          if (r.top >= window.innerHeight || r.bottom <= 0) el.style.opacity = '0';
+          enterIO.observe(el);
+          resetIO.observe(el);
+        });
+        window.addEventListener('beforeprint', function () {
+          targets.forEach(function (el) {
+            if (el._scrollAnim) { el._scrollAnim.cancel(); el._scrollAnim = null; }
+            el.style.opacity = '';
+          });
+        });
+      }
+    })();
+  </script>
 </body>
 </html>

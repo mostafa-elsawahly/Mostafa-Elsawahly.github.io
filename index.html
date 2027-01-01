@@ -272,7 +272,7 @@
     .pre-bar i {
       display: block; height: 100%; border-radius: 99px;
       background: linear-gradient(90deg, var(--teal), var(--gold));
-      transform-origin: left; animation: preFill 0.95s var(--ease) both;
+      transform-origin: left; animation: preFill 0.55s var(--ease) both;
     }
     @keyframes preFill { from { transform: scaleX(0); } }
 
@@ -484,9 +484,12 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-xl);
-      box-shadow: var(--shadow-sm);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.055), var(--shadow-sm);
       min-width: 0;
       transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s var(--ease);
+    }
+    :root[data-theme="light"] .bento-card {
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), var(--shadow-sm);
     }
 
     /* Intro Tile */
@@ -554,7 +557,8 @@
       color: var(--fg-muted); font-size: 0.99rem; line-height: 1.74;
       max-width: 60ch; margin-top: 1.1rem;
     }
-    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 1.25rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; margin-bottom: 1.25rem; }
+    .hero-actions .btn { padding: 0.74rem 1.28rem; font-size: 0.86rem; }
     #home .btn-primary { animation: ctaGlow 2.8s ease-out infinite; }
     #home .btn-primary:hover { animation: none; }
     @keyframes ctaGlow {
@@ -1090,19 +1094,35 @@
     .work-box[open] summary::after { transform: rotate(180deg); }
     .work-box summary:hover { transform: translateY(-1px); }
     .work-row {
-      margin-top: 10px; padding: 12px 14px;
-      background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px;
+      margin-top: 12px; padding: 14px 16px;
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: 16px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
     }
-    .work-row strong { font-size: 0.88rem; color: var(--fg); }
-    .work-row > div { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .work-row strong { display: block; font-family: var(--font-display); font-size: 0.9rem; color: var(--fg); }
+    .work-row > div { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; }
     .work-btn {
       padding: 6px 13px; border-radius: 999px;
       border: 1px solid var(--border-strong); background: var(--surface);
-      color: var(--fg); font-family: var(--font-mono); font-size: 0.76rem; font-weight: 600;
+      color: var(--fg); font-family: var(--font-mono); font-size: 0.75rem; font-weight: 600;
       cursor: pointer; text-decoration: none;
-      transition: transform 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+      transition: transform 0.2s ease, border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
     }
     .work-btn:hover { transform: translateY(-2px); border-color: var(--gold-line); color: var(--gold); }
+    .work-frame-box {
+      flex: 1 0 100%; max-width: 640px; min-width: 0;
+      border-radius: 12px; overflow: hidden;
+      border: 1px solid var(--border-strong); background: var(--surface);
+      box-shadow: var(--shadow-sm);
+    }
+    .work-mini-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 7px 12px;
+      background: var(--surface); border-bottom: 1px solid var(--border);
+    }
+    .work-mini-bar .window-dots { opacity: 0.85; }
+    .work-mini-actions { display: inline-flex; align-items: center; gap: 6px; }
+    .work-frame-box .work-preview { padding-bottom: 0; }
+    .work-frame-box .frame-wrap { border: 0; border-radius: 0; box-shadow: none; }
     .work-box[open] .work-row { animation: workIn 0.35s var(--ease) both; }
     .work-box[open] .work-row:nth-of-type(2) { animation-delay: 0.06s; }
     .work-box[open] .work-row:nth-of-type(n+3) { animation-delay: 0.12s; }
@@ -1122,18 +1142,26 @@
     .filter-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 1.75rem; }
     .filter-btn {
       display: inline-flex; align-items: center; gap: 7px;
-      padding: 8px 16px; border-radius: 999px;
+      padding: 8px 15px; border-radius: 999px;
       font-family: var(--font-mono); font-size: 0.78rem; font-weight: 600;
       background: var(--surface); border: 1px solid var(--border); color: var(--fg-muted);
       transition: all 0.2s var(--ease);
     }
     .filter-btn:hover { color: var(--fg); border-color: var(--border-strong); transform: translateY(-2px); }
     .filter-btn.active { background: var(--gold); border-color: var(--gold); color: var(--gold-ink); }
+    .f-count {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-width: 20px; height: 20px; padding: 0 6px; border-radius: 99px;
+      background: var(--surface-2); color: var(--fg-muted);
+      font-size: 0.68rem; font-weight: 700; transition: all 0.2s ease;
+    }
+    .filter-btn.active .f-count { background: rgba(0, 0, 0, 0.2); color: inherit; }
 
     .projects-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
     .project-card {
       background: var(--surface); border: 1px solid var(--border);
       border-radius: var(--radius-xl); overflow: hidden;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.045), var(--shadow-sm);
       display: flex; flex-direction: column;
       transition: transform 0.28s var(--ease), border-color 0.25s ease, box-shadow 0.25s ease;
     }
@@ -1250,6 +1278,7 @@
     .deck-showcase {
       margin-top: 3.25rem; background: var(--surface); border: 1px solid var(--border);
       border-radius: var(--radius-xl); padding: clamp(1.35rem, 3vw, 2rem);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.045), var(--shadow-sm);
     }
     .deck-header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1rem; margin-bottom: 1.25rem; }
     .deck-header h3 { font-size: 1.35rem; font-weight: 700; color: var(--fg); }
@@ -1260,17 +1289,24 @@
       background: var(--surface-2); border: 1px solid var(--border);
       color: var(--fg-muted); font-size: 0.81rem; font-weight: 600; transition: all 0.2s ease;
     }
-    .deck-tab:hover { color: var(--fg); border-color: var(--border-strong); }
+    .deck-tab:hover { color: var(--fg); border-color: var(--border-strong); transform: translateY(-1px); }
     .deck-tab.active { background: var(--teal-soft); border-color: var(--teal-line); color: var(--teal); }
+    .deck-window {
+      border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden;
+      background: var(--surface-2);
+    }
+    .deck-window-title {
+      font-family: var(--font-mono); font-size: 0.72rem; color: var(--fg-muted);
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
     .deck-stage {
       position: relative; width: 100%; aspect-ratio: 16 / 9;
-      background: var(--bg-alt); border: 1px solid var(--border);
-      border-radius: var(--radius-lg); overflow: hidden;
+      background: var(--bg-alt); overflow: hidden;
     }
     .deck-stage iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
     .deck-footer {
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
-      margin-top: 0.9rem; font-size: 0.86rem; color: var(--fg-muted);
+      margin-top: 0.9rem; font-size: 0.84rem; color: var(--fg-subtle);
     }
     .deck-open-link {
       font-family: var(--font-mono); font-size: 0.8rem; font-weight: 700; color: var(--gold);
@@ -1288,12 +1324,12 @@
         radial-gradient(60% 100% at 0% 50%, var(--gold-soft), transparent 65%),
         var(--surface);
       border: 1.5px solid var(--gold-line);
-      box-shadow: var(--shadow-gold);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), var(--shadow-gold);
       transition: transform 0.28s var(--ease), border-color 0.25s ease, box-shadow 0.25s ease;
     }
     .award-card::after {
       content: ''; position: absolute; top: 0; bottom: 0; width: 32%; left: -45%;
-      background: linear-gradient(100deg, transparent, rgba(229, 184, 105, 0.14), transparent);
+      background: linear-gradient(100deg, transparent, var(--gold-soft), transparent);
       animation: awardShine 4.5s ease-in-out infinite; pointer-events: none;
     }
     @keyframes awardShine { 55%, 100% { left: 125%; } }
@@ -1311,7 +1347,8 @@
       40% { transform: translateY(-8px) rotate(9deg) scale(1.09); }
       60% { transform: translateY(0) rotate(-3deg) scale(1); }
     }
-    .award-body { flex: 1 1 260px; display: flex; flex-direction: column; gap: 8px; }
+    .award-body { flex: 1 1 260px; display: flex; flex-direction: column; gap: 10px; }
+    .award-badges { display: flex; flex-wrap: wrap; gap: 8px; }
     .award-body h3 { font-size: clamp(1.25rem, 2.4vw, 1.55rem); font-weight: 800; color: var(--fg); }
     .award-body p { font-size: 0.96rem; color: var(--fg-muted); line-height: 1.65; max-width: 60ch; }
 
@@ -1480,12 +1517,21 @@
     .sticky-contact.dim { opacity: 0.45; }
     .sticky-contact svg { width: 16px; height: 16px; }
     .back-top {
-      width: 42px; height: 42px; border-radius: 50%;
+      position: relative; width: 44px; height: 44px; border-radius: 50%;
       background: var(--surface-glass); backdrop-filter: blur(14px);
       border: 1px solid var(--border-strong); color: var(--gold);
       display: flex; align-items: center; justify-content: center; box-shadow: var(--shadow-md);
       opacity: 0; pointer-events: none; transform: translateY(12px);
       transition: opacity 0.25s ease, transform 0.25s ease, border-color 0.2s ease;
+    }
+    .back-top-ring {
+      position: absolute; inset: -1px; width: calc(100% + 2px); height: calc(100% + 2px);
+      transform: rotate(-90deg); pointer-events: none;
+    }
+    .back-top-ring circle {
+      fill: none; stroke: var(--gold); stroke-width: 2.2; stroke-linecap: round;
+      stroke-dasharray: 125.66; stroke-dashoffset: 125.66;
+      transition: stroke-dashoffset 0.1s linear;
     }
     .back-top.visible { opacity: 1; pointer-events: auto; transform: translateY(0); }
     .back-top:hover { border-color: var(--gold); background: var(--gold-soft); transform: translateY(-2px); }
@@ -1572,17 +1618,33 @@
     #workDialog[open], #cvDialog[open] { display: flex; flex-direction: column; }
     #workDialog::backdrop, #cvDialog::backdrop { background: rgba(5, 7, 12, 0.78); backdrop-filter: blur(6px); }
     #workBody canvas, #cvPages canvas, .pdf-box canvas { cursor: zoom-in; }
-    .frame-wrap { position: relative; flex: 1 0 100%; max-width: 640px; }
-    .frame-wrap iframe { display: block; width: 100%; }
-    .frame-wrap button { position: absolute; inset: 0; width: 100%; background: transparent; border: 0; cursor: zoom-in; }
-    #workBody img { display: block; width: calc(100% - 32px); margin: 16px auto; cursor: zoom-in; }
+    .frame-wrap {
+      position: relative; flex: 1 0 100%; max-width: 640px;
+      border-radius: 12px; overflow: hidden; border: 1px solid var(--border-strong);
+      background: var(--bg); box-shadow: var(--shadow-sm);
+    }
+    .frame-wrap iframe { display: block; width: 100%; aspect-ratio: 16 / 10; border: 0; }
+    .frame-wrap button {
+      position: absolute; inset: 0; width: 100%; background: transparent; border: 0; cursor: zoom-in;
+      transition: background-color 0.2s ease;
+    }
+    .frame-wrap:hover button { background: rgba(9, 12, 18, 0.12); }
+    #workBody img { display: block; width: calc(100% - 32px); margin: 16px auto; cursor: zoom-in; border-radius: 10px; }
     .work-preview { flex: 1 0 100%; min-width: 0; display: flex; gap: 10px; overflow-x: auto; padding-bottom: 6px; }
-    .work-preview img { flex-shrink: 0; height: 150px; width: auto; border-radius: 8px; cursor: pointer; border: 1px solid var(--border-strong); }
-    .work-preview iframe, .work-preview .pdf-box { flex: 1 0 100%; max-width: 640px; aspect-ratio: 16 / 10; border: 0; border-radius: 8px; background: #fff; }
-    .work-preview .pdf-box { overflow: auto; }
+    .work-preview img {
+      flex-shrink: 0; height: 150px; width: auto; border-radius: 10px; cursor: zoom-in;
+      border: 1px solid var(--border-strong); box-shadow: var(--shadow-sm);
+      transition: transform 0.25s var(--ease), border-color 0.2s ease;
+    }
+    .work-preview img:hover { transform: translateY(-2px); border-color: var(--gold-line); }
+    .work-preview iframe, .work-preview .pdf-box {
+      flex: 1 0 100%; max-width: 640px; aspect-ratio: 16 / 10; border: 0;
+      border-radius: 12px; background: var(--bg); border: 1px solid var(--border-strong);
+    }
+    .work-preview .pdf-box { overflow: auto; background: #fff; }
     .work-preview canvas { display: block; width: 100%; }
     #workBody { flex: 1 1 0; min-height: 0; overflow: auto; overscroll-behavior: contain; }
-    #workBody iframe { display: block; width: 100%; height: 100%; border: 0; background: #fff; }
+    #workBody iframe { display: block; width: 100%; height: 100%; border: 0; background: var(--bg); }
     #workBody canvas { display: block; width: calc(100% - 32px); margin: 16px auto; }
     .cv-bar {
       display: flex; justify-content: space-between; align-items: center; gap: 10px;
@@ -2280,11 +2342,11 @@
         </div>
 
         <div class="filter-bar anim-el" role="group" aria-label="Filter projects by stack">
-          <button type="button" class="filter-btn active" data-filter="all">All</button>
-          <button type="button" class="filter-btn" data-filter="bi">Power BI &amp; Tableau</button>
-          <button type="button" class="filter-btn" data-filter="sql">SQL &amp; DW</button>
-          <button type="button" class="filter-btn" data-filter="python">Python</button>
-          <button type="button" class="filter-btn" data-filter="auto">Web &amp; Automation</button>
+          <button type="button" class="filter-btn active" data-filter="all"><span>All</span> <b class="f-count">9</b></button>
+          <button type="button" class="filter-btn" data-filter="bi"><span>Power BI &amp; Tableau</span> <b class="f-count">5</b></button>
+          <button type="button" class="filter-btn" data-filter="sql"><span>SQL &amp; DW</span> <b class="f-count">3</b></button>
+          <button type="button" class="filter-btn" data-filter="python"><span>Python</span> <b class="f-count">2</b></button>
+          <button type="button" class="filter-btn" data-filter="auto"><span>Web &amp; Automation</span> <b class="f-count">2</b></button>
         </div>
 
         <div class="projects-grid" id="projectsGrid">
@@ -2599,11 +2661,16 @@
             <button type="button" class="deck-tab" role="tab" aria-selected="false" data-deck="4">Presentation 5</button>
             <button type="button" class="deck-tab" role="tab" aria-selected="false" data-deck="5">Presentation 6</button>
           </div>
-          <div class="deck-stage">
-            <iframe id="deckActiveFrame" src="https://www.canva.com/design/DAHdOyfJxoc/71KFrs-9Y57S-b8HA6T_mQ/view?embed" title="Graduation Project (DEPI) (Canva)" loading="lazy" allowfullscreen allow="fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+          <div class="deck-window">
+            <div class="window-bar">
+              <div class="window-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+              <span class="deck-window-title" id="deckActiveCap">Graduation Project (DEPI)</span>
+            </div>
+            <div class="deck-stage">
+              <iframe id="deckActiveFrame" src="https://www.canva.com/design/DAHdOyfJxoc/71KFrs-9Y57S-b8HA6T_mQ/view?embed" title="Graduation Project (DEPI) (Canva)" loading="lazy" allowfullscreen allow="fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+            </div>
           </div>
           <div class="deck-footer">
-            <span id="deckActiveCap">Graduation Project (DEPI)</span>
             <span>Canva Interactive Embed</span>
           </div>
         </div>
@@ -2623,6 +2690,10 @@
           <span class="spot-glow" aria-hidden="true"></span>
           <div class="award-crest" aria-hidden="true"><span class="award-cup">🏆</span></div>
           <div class="award-body">
+            <div class="award-badges">
+              <span class="featured-pill">DEPI · Team NHA-5-105</span>
+              <span class="tag">125M+ Records · Team Award</span>
+            </div>
             <h3>Best Project in the Group</h3>
             <p>Awarded to our DEPI graduation project: OPM Federal Workforce Data Pipeline &amp; BI Analytics.</p>
             <a class="project-link" href="https://github.com/nhahub/NHA-5-105" target="_blank" rel="noopener noreferrer"><span>View on GitHub</span><svg class="arrow-flip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
@@ -3059,14 +3130,38 @@
             var zoomFrame = function () {
               try { frame.contentDocument.documentElement.style.zoom = level; } catch (e) {}
             };
-            frame.onload = zoomFrame;
+            frame.addEventListener('load', function () {
+              zoomFrame();
+              try {
+                var docEl = frame.contentDocument.documentElement;
+                docEl.setAttribute('data-preview', 'mini');
+                if (document.documentElement.getAttribute('data-theme') === 'light') docEl.setAttribute('data-theme', 'light');
+                else docEl.removeAttribute('data-theme');
+              } catch (e) {}
+            });
+            var boxWrap = document.createElement('div');
+            boxWrap.className = 'work-frame-box';
+            var mini = document.createElement('div');
+            mini.className = 'work-mini-bar';
+            mini.innerHTML = '<div class="window-dots" aria-hidden="true"><span></span><span></span><span></span></div>';
+            var actions = document.createElement('div');
+            actions.className = 'work-mini-actions';
             [['−', -0.25, 'Zoom out'], ['+', 0.25, 'Zoom in']].forEach(function (c) {
               var z = document.createElement('button');
               z.type = 'button'; z.className = 'work-btn'; z.textContent = c[0]; z.setAttribute('aria-label', c[2]);
               z.onclick = function () { level = Math.min(3, Math.max(0.5, level + c[1])); zoomFrame(); };
-              b.parentElement.appendChild(z);
+              actions.appendChild(z);
             });
+            var exp = document.createElement('button');
+            exp.type = 'button'; exp.className = 'work-btn'; exp.textContent = '↗'; exp.setAttribute('aria-label', 'Open ' + label);
+            exp.onclick = function () { openWork(d.view, label); };
+            actions.appendChild(exp);
+            mini.appendChild(actions);
             strip.appendChild(clickable(frame, d.view, label));
+            boxWrap.appendChild(mini);
+            boxWrap.appendChild(strip);
+            b.parentElement.appendChild(boxWrap);
+            return;
           } else return;
           b.parentElement.appendChild(strip);
           if (!d.view) b.hidden = true;
@@ -3147,7 +3242,8 @@
       <span>Contact Me</span>
     </a>
     <button type="button" class="back-top" id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" width="18" height="18" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg>
+      <svg class="back-top-ring" viewBox="0 0 44 44" aria-hidden="true"><circle id="backTopRing" cx="22" cy="22" r="20"/></svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" width="17" height="17" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg>
     </button>
   </div>
 
@@ -3161,6 +3257,12 @@
     function setThemeColorMeta(isLight) {
       var m = document.querySelector('meta[name="theme-color"]');
       if (m) m.setAttribute('content', isLight ? '#f6f4ef' : '#090c12');
+      document.querySelectorAll('.work-preview iframe, #workBody iframe').forEach(function (f) {
+        try {
+          var d = f.contentDocument && f.contentDocument.documentElement;
+          if (d) isLight ? d.setAttribute('data-theme', 'light') : d.removeAttribute('data-theme');
+        } catch (e) {}
+      });
     }
     function toggleTheme() {
       var html = document.documentElement;
@@ -3244,15 +3346,22 @@
     function onScroll() {
       var y = window.scrollY;
       var docH = document.documentElement.scrollHeight - window.innerHeight;
-      scrollProgress.style.width = docH > 0 ? (y / docH * 100) + '%' : '0%';
+      var ratio = docH > 0 ? Math.max(0, Math.min(1, y / docH)) : 0;
+      scrollProgress.style.width = (ratio * 100) + '%';
+      var ring = document.getElementById('backTopRing');
+      if (ring) ring.style.strokeDashoffset = (125.66 * (1 - ratio)).toFixed(2);
       navbar.classList.toggle('scrolled', y > 40);
       backTop.classList.toggle('visible', y > 420);
 
       var current = '';
-      sections.forEach(function (s) {
-        var top = s.offsetTop - 135;
-        if (y >= top && y < top + s.offsetHeight) current = s.id;
-      });
+      if (y + window.innerHeight >= document.documentElement.scrollHeight - 40) {
+        current = 'contact';
+      } else {
+        sections.forEach(function (s) {
+          var top = s.offsetTop - 135;
+          if (y >= top && y < top + s.offsetHeight) current = s.id;
+        });
+      }
       navLinks.forEach(function (l) {
         l.classList.toggle('active', current && l.getAttribute('href') === '#' + current);
       });
@@ -3322,10 +3431,10 @@
         setTimeout(function () {
           pre.classList.add('hidden');
           playHero();
-        }, 1000);
+        }, 550);
       }
 
-      /* Unified Bidirectional Scroll Entrance (single clean observer — zero conflicts!) */
+      /* Unified Bidirectional Scroll Entrance (scroll down & scroll up — smooth, zero flicker) */
       if (canAnimate && 'IntersectionObserver' in window) {
         var lastY = window.scrollY;
         var scrollingDown = true;
@@ -3334,33 +3443,38 @@
           lastY = window.scrollY;
         }, { passive: true });
 
-        var offScreen = new WeakSet();
-        var seen = new WeakSet();
-        var io = new IntersectionObserver(function (entries) {
+        /* Reset element to hidden state only after leaving ±60px viewport cushion */
+        var resetIO = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            var el = e.target;
+            if (e.isIntersecting || el.hidden || el.offsetParent === null) return;
+            if (el._scrollAnim) { el._scrollAnim.cancel(); el._scrollAnim = null; }
+            el.style.opacity = '0';
+          });
+        }, { rootMargin: '60px 0px 60px 0px', threshold: 0 });
+
+        /* Trigger entrance cleanly from bottom (scroll down) or top (scroll up) */
+        var enterIO = new IntersectionObserver(function (entries) {
           var batch = 0;
           entries.forEach(function (e) {
             var el = e.target;
-            if (!e.isIntersecting) {
-              offScreen.add(el);
-              return;
-            }
-            if (seen.has(el)) return;
-            io.unobserve(el); // animate once: no more disappearing while scrolling
-            offScreen.delete(el);
-            seen.add(el);
+            if (!e.isIntersecting || el.hidden || el.offsetParent === null) return;
             var waiting = el.style.opacity === '0';
             el.style.opacity = '';
-            if (!waiting) return; // already on screen: never hide it again
+            if (el.dataset.justFiltered) return;
+            if (!waiting) return; // already visible on screen: never double-blink
 
-            var delay = Math.min(batch++ * 70, 380);
-            var dy = scrollingDown ? 28 : -28;
-            el.animate(
+            if (el._scrollAnim) el._scrollAnim.cancel();
+            var delay = Math.min(batch++ * 65, 320);
+            var dy = scrollingDown ? 26 : -26;
+            el._scrollAnim = el.animate(
               [
                 { opacity: 0, transform: 'translateY(' + dy + 'px) scale(0.97)' },
                 { opacity: 1, transform: 'translateY(0) scale(1)' }
               ],
-              { duration: 600, delay: delay, easing: ease, fill: 'backwards' }
+              { duration: 560, delay: delay, easing: ease, fill: 'backwards' }
             );
+            el._scrollAnim.onfinish = function () { el._scrollAnim = null; };
 
             /* Stagger timeline bullet points & dots cleanly when tl-item enters */
             if (el.classList.contains('tl-item')) {
@@ -3368,14 +3482,14 @@
               if (dot) {
                 dot.animate(
                   [{ transform: 'scale(0.3)' }, { transform: 'scale(1.25)' }, { transform: 'scale(1)' }],
-                  { duration: 520, delay: 80, easing: ease }
+                  { duration: 500, delay: 70, easing: ease }
                 );
               }
               var rtl = document.documentElement.dir === 'rtl';
               el.querySelectorAll('.tl-bullets li').forEach(function (li, k) {
                 li.animate(
-                  [{ opacity: 0, transform: 'translateX(' + (rtl ? 24 : -24) + 'px)' }, { opacity: 1, transform: 'translateX(0)' }],
-                  { duration: 480, delay: 140 + k * 90, easing: ease, fill: 'backwards' }
+                  [{ opacity: 0, transform: 'translateX(' + (rtl ? 22 : -22) + 'px)' }, { opacity: 1, transform: 'translateX(0)' }],
+                  { duration: 460, delay: 120 + k * 80, easing: ease, fill: 'backwards' }
                 );
               });
             }
@@ -3383,12 +3497,18 @@
         }, { threshold: 0 });
 
         document.querySelectorAll('.anim-el').forEach(function (el) {
-          // hide only what is still below the fold, so nothing visible blinks
-          if (el.getBoundingClientRect().top >= window.innerHeight) el.style.opacity = '0';
-          io.observe(el);
+          if (!el.hidden && el.offsetParent !== null) {
+            var r = el.getBoundingClientRect();
+            if (r.top >= window.innerHeight || r.bottom <= 0) el.style.opacity = '0';
+          }
+          enterIO.observe(el);
+          resetIO.observe(el);
         });
         window.addEventListener('beforeprint', function () {
-          document.querySelectorAll('.anim-el').forEach(function (el) { el.style.opacity = ''; });
+          document.querySelectorAll('.anim-el').forEach(function (el) {
+            if (el._scrollAnim) { el._scrollAnim.cancel(); el._scrollAnim = null; }
+            el.style.opacity = '';
+          });
         });
       }
 
@@ -3632,12 +3752,34 @@
       var btns = document.querySelectorAll('.filter-btn');
       var cards = document.querySelectorAll('#projectsGrid .project-card');
       btns.forEach(function (btn) {
+        var filter = btn.getAttribute('data-filter');
+        var badge = btn.querySelector('.f-count');
+        if (badge) {
+          var n = 0;
+          cards.forEach(function (c) {
+            var cats = (c.getAttribute('data-cat') || '').split(/\s+/);
+            if (filter === 'all' || cats.indexOf(filter) !== -1) n++;
+          });
+          badge.textContent = n;
+        }
         btn.addEventListener('click', function () {
-          var filter = btn.getAttribute('data-filter');
           btns.forEach(function (b) { b.classList.toggle('active', b === btn); });
+          var idx = 0;
           cards.forEach(function (card) {
             var cats = (card.getAttribute('data-cat') || '').split(/\s+/);
-            card.hidden = !(filter === 'all' || cats.indexOf(filter) !== -1);
+            var show = filter === 'all' || cats.indexOf(filter) !== -1;
+            card.hidden = !show;
+            if (show) {
+              card.style.opacity = '';
+              card.dataset.justFiltered = '1';
+              setTimeout(function () { delete card.dataset.justFiltered; }, 500);
+              if (card.animate) {
+                card.animate(
+                  [{ opacity: 0, transform: 'translateY(14px) scale(0.98)' }, { opacity: 1, transform: 'translateY(0) scale(1)' }],
+                  { duration: 360, delay: Math.min(idx++ * 45, 240), easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'backwards' }
+                );
+              }
+            }
           });
         });
       });
@@ -4361,6 +4503,8 @@
         "SQL Analysis": ["تحليل SQL", "Analyse SQL"],
         "Built with precision. ©": ["صُمّم بدقة. ©", "Conçu avec précision. ©"],
         "Graduation Project (DEPI)": ["مشروع التخرج (DEPI)", "Projet de fin d’études (DEPI)"],
+        "DEPI · Team NHA-5-105": ["DEPI · فريق NHA-5-105", "DEPI · Équipe NHA-5-105"],
+        "125M+ Records · Team Award": ["+125 مليون سجل · جائزة جماعية", "+125 M d'enregistrements · Prix d'équipe"],
         "Best Project in the Group": ["أفضل مشروع في المجموعة", "Meilleur projet du groupe"],
         "🏆 Best Project in the Group": ["🏆 أفضل مشروع في المجموعة", "🏆 Meilleur projet du groupe"],
         "Awarded to our DEPI graduation project: OPM Federal Workforce Data Pipeline & BI Analytics.": ["مُنحت لمشروع تخرجنا في DEPI: مسار بيانات القوى العاملة الفيدرالية وتحليلات ذكاء الأعمال.", "Décerné à notre projet de fin d'études DEPI : pipeline de données et analyses BI."],
